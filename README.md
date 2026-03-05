@@ -1,32 +1,74 @@
 <div align="center">
 
-# Project Title
+# Advancing STEM Education via AI-Generated Games
 
-Project Description
+Design, build, validate, and evaluate a series of STEM learning games in which AI supports game creation and
+iteration, while the games themselves are designed to promote conceptual understanding and reasoning. The games
+will include real-time access to the sensors in smartphones and provide active feedback. The games will be hosted in a
+responsive web app providing selection of a growing series of mini-games. The broader goal is to demonstrate a
+“learning-by-building” approach, where developing and refining such games can be integrated into STEM courses as a
+mechanism for learning new topics. The idea is to create a number of games that can be run from a central web
+application (game center).
 
 </div>
 
-
 ## Overview
 
-Project details
+**Problem**: Students and educators face the challenge of integrating AI tools in ways that enhance STEM learning without replacing critical thinking. Finding strategies that utilize AI for learning STEM effectively is a pressing issue in today’s world.
+
+**Motivation**: Integrating AI into Game-Based Learning offers a way to strengthen STEM education by promoting active, personalized, and adaptive learning experiences.
+
+### Team Members & Roles
+**Abdurrahman Raza**
+- Technical Lead
+- Full Stack Developer
+
+**Matthew Kum**
+- Team Coordinator
+- Back-End Developer
+
+**Tai Le**
+- Front-end developer
+- Backend developer
+
+**Bryanna Gonzalez**
+- Frontend Developer
+- System Designer
+
+**Daniel Ordaz**
+- Devops Engineer
+- Full Stack Developer
 
 ### Goals
 
-List main objectives, problems you aim to solve.
+To see how effective game based learning is for STEM by creating a learning platform hosting multiple AI-driven games spanning different STEM topics
 
 ### Features
 
-- [x] Feature 1
-- [x] Feature 2
-- [ ] Feature 3
+**Required** 
+- [ ] Games must educate a player in a STEM topic 
+- [ ] A subset of games must contain an AI component 
+- [ ] Games must be web compatible 
+- [ ] Games must be hosted on a central hub
+
+**Bonus**
+- [ ] Integration of phone sensors in gameplay 
+- [ ] Engagement metrics (number visits, average playtime, etc.) for educators to track student learning 
+- [ ] Non-web releases of games
 
 ### Software Stack / Technologies Used
 
-- Language: ...
-- Framework: ...
-- Database: ...
-- etc...
+**Website** 
+- Front-End: HTML, JavaScript, CSS for largely static pages 
+- APIs: LLMs and other tools to drive gameplay 
+- Back-End: Node.js to handle game info and LLM APIs 
+- Database: SQLite, store game metadata / searching 
+
+**Games** 
+- HTML/CSS (Simple Games) Optional individual JavaScript scripts 
+- Unity Game Engine (Web Build) C#, JSLib (JavaScript plugins) 
+- Godot Game Engine (Web Build) GDScript 
+- Use website back-end for API access
 
 ## Quickstart
 
