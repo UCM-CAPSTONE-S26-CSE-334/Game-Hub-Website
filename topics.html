@@ -4,121 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game Topics - AI STEM Games</title>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
-            color: #fff;
-            min-height: 100vh;
-        }
-
-        /* Header & Navigation */
-        header {
-            background: rgba(15, 52, 96, 0.95);
-            padding: 0.5rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        }
-
+        /* Page-specific styles for topics.html */
         nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
             display: grid;
             grid-template-columns: auto 1fr auto;
-            align-items: center;
             gap: 2rem;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #e74c3c, #f39c12);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-decoration: none;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .search-bar {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            justify-self: center;
-            max-width: 300px;
-        }
-
-        .search-bar input {
-            padding: 0.6rem 1rem;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 5px;
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-            font-size: 0.95rem;
-            transition: border-color 0.3s, background 0.3s;
-            width: 100%;
-        }
-
-        .search-bar input::placeholder {
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        .search-bar input:focus {
-            outline: none;
-            border-color: #f39c12;
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .search-bar button {
-            padding: 0.6rem 1rem;
-            background: #f39c12;
-            border: none;
-            border-radius: 5px;
-            color: #1a1a2e;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-            white-space: nowrap;
-        }
-
-        .search-bar button:hover {
-            background: #e67e22;
         }
 
         .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
             justify-self: end;
         }
 
-        .nav-links a {
-            color: #fff;
-            text-decoration: none;
-            transition: color 0.3s;
-            font-weight: 500;
-        }
-
-        .nav-links a:hover {
-            color: #f39c12;
-        }
-
-        /* Hero Section */
         .hero {
-            max-width: 1200px;
-            margin: 0 auto;
             padding: 3rem 2rem;
-            text-align: center;
         }
 
         .hero h1 {
@@ -128,179 +28,11 @@
 
         .hero p {
             font-size: 1.1rem;
-            color: #ecf0f1;
             margin-bottom: 2rem;
         }
 
-        /* Section Titles */
         .section-title {
-            max-width: 1200px;
-            margin: 2rem auto 1rem;
-            padding: 0 2rem;
             font-size: 1.8rem;
-            color: #f39c12;
-            border-left: 4px solid #f39c12;
-            padding-left: 1rem;
-        }
-
-        /* Games Grid */
-        .games-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem 3rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .game-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: all 0.3s;
-            cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .game-card:hover {
-            transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .game-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #e74c3c, #3498db);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
-
-        .game-info {
-            padding: 1.5rem;
-        }
-
-        .game-title {
-            text-align: center;
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-        }
-
-        .game-genre {
-            color: #f39c12;
-            font-size: 0.85rem;
-            margin-bottom: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-align: center;
-        }
-
-        .game-description {
-            color: #bdc3c7;
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-            line-height: 1.5;
-            text-align: center;
-        }
-
-        .game-rating {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
-
-        .stars {
-            color: #f39c12;
-        }
-
-        .play-btn {
-            width: 60%;
-            display: block;
-            margin: 0 auto;
-            text-align: center;
-            padding: 0.8rem;
-            background: linear-gradient(135deg, #e74c3c, #c0392b);
-            border: none;
-            border-radius: 5px;
-            color: white;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .play-btn:hover {
-            background: linear-gradient(135deg, #c0392b, #a93226);
-        }
-
-        .game-platforms {
-            display: flex;
-            gap: 0.8rem;
-            justify-content: center;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .platform-icon {
-            display: flex;
-            align-items: center;
-            gap: 0;
-            font-size: 0.85rem;
-            background: rgba(243, 156, 18, 0.2);
-            padding: 0.4rem 0.8rem;
-            border-radius: 4px;
-            border: 1px solid rgba(243, 156, 18, 0.5);
-        }
-
-        .platform-icon span {
-            font-size: 1rem;
-        }
-
-        .platform-icon::after {
-            content: attr(data-label);
-            display: inline-block;
-            max-width: 0;
-            overflow: hidden;
-            white-space: nowrap;
-            opacity: 0;
-            margin-left: 0;
-            font-size: 0.85rem;
-            transition: max-width 0.25s ease, opacity 0.25s ease, margin-left 0.25s ease;
-        }
-
-        .game-card:hover .platform-icon::after {
-            max-width: 6.5rem;
-            opacity: 1;
-            margin-left: 0.4rem;
-        }
-
-        .game-platforms {
-            display: flex;
-            gap: 0.8rem;
-            justify-content: center;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .platform-icon {
-            display: flex;
-            align-items: center;
-            gap: 0;
-            font-size: 0.85rem;
-            background: rgba(243, 156, 18, 0.2);
-            padding: 0.4rem 0.8rem;
-            border-radius: 4px;
-            border: 1px solid rgba(243, 156, 18, 0.5);
-        }
-
-        .platform-icon span {
-            font-size: 1rem;
         }
 
         .back-btn-top {
@@ -374,29 +106,6 @@
         .top-btn:hover {
             background: #f39c12;
             color: #1a1a2e;
-        }
-
-        /* Images*/
-        .ecosystem-image {
-            width: 250px;
-            height: auto;
-        }
-
-        .growth-function-image {
-            width: 300px;
-            height: auto;
-        }
-
-        .slope-image {
-            width: auto;
-            height: 175px;
-        }
-
-        /* Visibility Utilities */
-        @media (max-width: 768px) {
-            .desktop-only {
-                display: none !important;
-            }
         }
 
         /* Responsive Design */
@@ -598,14 +307,10 @@
                 font-size: 0.85rem;
             }
 
-
             footer {
                 padding: 1.5rem 0.8rem;
             }
         }
-
-
-
     </style>
 </head>
 <body>
