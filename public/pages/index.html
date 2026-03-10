@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEM Game Hub</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <style>
+    nav {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 2rem;
+    }
+
+    .nav-links {
+      justify-self: end;
+    }
+
+    .hero {
+      padding: 3rem 2rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: fadeInDown 0.6s ease-out;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      animation: fadeInUp 0.6s ease-out 0.2s backwards;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">STEM Game Hub</a>
+      <div class="search-bar">
+        <input type="text" placeholder="Search games..." aria-label="Search games">
+        <button type="button" aria-label="Search">Search</button>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/topics">Topics</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to the STEM Game Hub</h1>
+    <p>Play and learn with AI through STEM-related games.</p>
+  </section>
+
+  <h2 class="section-title">Games</h2>
+  <div class="games-grid" id="featured-games"></div>
+
+  <footer>
+    <div class="footer-content">
+      <p>STEM Game Hub</p>
+    </div>
+  </footer>
+
+  <script src="/javascripts/games.js"></script>
+</body>
+</html>

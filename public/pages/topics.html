@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Topics - STEM Game Hub</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <style>
+    nav {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 2rem;
+    }
+
+    .nav-links {
+      justify-self: end;
+    }
+
+    .hero {
+      padding: 3rem 2rem;
+    }
+
+    .bottom-buttons {
+      display: flex;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .home-btn,
+    .top-btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: rgba(243, 156, 18, 0.2);
+      border: 2px solid #f39c12;
+      color: #f39c12;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: all 0.3s;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .home-btn:hover,
+    .top-btn:hover {
+      background: #f39c12;
+      color: #1a1a2e;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">STEM Game Hub</a>
+      <div class="search-bar">
+        <input type="text" placeholder="Search topics..." aria-label="Search topics">
+        <button type="button" aria-label="Search">Search</button>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/topics">Topics</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Game Topics</h1>
+    <p>Browse games by category and find your next favorite game.</p>
+  </section>
+
+  <div id="topics-root"></div>
+
+  <div class="bottom-buttons">
+    <a href="/" class="home-btn">Back to Home</a>
+    <a href="/topics" class="top-btn">Back to Top</a>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <p>STEM Game Hub</p>
+    </div>
+  </footer>
+
+  <script src="/javascripts/games.js"></script>
+</body>
+</html>

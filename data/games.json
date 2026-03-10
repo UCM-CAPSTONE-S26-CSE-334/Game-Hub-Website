@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Ecosystem Simulation",
+    "slug": "ecosystem-simulation",
+    "genre": "Natural Science",
+    "description": "Build an ecosystem inside a simulation and observe cause and effect.",
+    "imageUrl": "/images/ecosystem.png",
+    "playExternalUrl": "",
+    "platforms": ["Desktop"],
+    "active": true
+  },
+  {
+    "title": "Growth Function Fight Club",
+    "slug": "growth-function-fight-club",
+    "genre": "Math",
+    "description": "Practice growth functions through quick battles.",
+    "imageUrl": "/images/chart.png",
+    "playExternalUrl": "https://growthfunctionfightclub.onrender.com/",
+    "platforms": ["Desktop", "Mobile"],
+    "active": true
+  },
+  {
+    "title": "Slope Car Game",
+    "slug": "slope-car-game",
+    "genre": "Math",
+    "description": "Control a car by adjusting slope correctly in this interactive math game.",
+    "imageUrl": "/images/slope-car-game.png",
+    "playExternalUrl": "https://tryorse.github.io/ucm-cse120-project-prototype-game.io/",
+    "platforms": ["Desktop", "Mobile"],
+    "active": true
+  }
+]
