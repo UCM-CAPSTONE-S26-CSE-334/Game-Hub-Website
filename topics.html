@@ -108,6 +108,27 @@
             color: #1a1a2e;
         }
 
+        /* Individual image sizing — adjust each as needed */
+        .ecosystem-image {
+            width: 330px;
+            height: auto;
+        }
+
+        .growth-function-image {
+            width: 280px;
+            height: auto;
+        }
+
+        .slope-image {
+            width: 290px;
+            height: auto;
+        }
+
+        .calculus-image {
+            width: 320px;
+            height: auto;
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             nav {
@@ -165,16 +186,20 @@
                 padding: 0 1rem;
             }
 
-            .growth-function-image {
-                width: 170px;
+            .ecosystem-image {
+                width: 140px;
             }
 
-            .ecosystem-image {
-                width: 170px;
+            .growth-function-image {
+                width: 140px;
             }
 
             .slope-image {
-                height: 100px;
+                width: 140px;
+            }
+
+            .calculus-image {
+                width: 220px;
             }
         }
 
@@ -381,6 +406,20 @@
                 <div class="game-genre">Math</div>
                 <p class="game-description">An interactive math game where players control a car by adjusting the slope correctly.</p>
                 <button class="play-btn" data-url="https://tryorse.github.io/ucm-cse120-project-prototype-game.io/">Play Now</button>
+                <div class="game-platforms">
+                    <div class="platform-icon" data-label="Desktop"><span>🖥️</span></div>
+                    <div class="platform-icon" data-label="Mobile"><span>📱</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image"> <img src="Images/calculus-combine.png" alt="Photo" class="calculus-image"> </div>
+            <div class="game-info">
+                <div class="game-title">Calculus Combine Game</div>
+                <div class="game-genre">Math</div>
+                <p class="game-description">Solve math equations for the chance of making combination attacks to damage your opponet.</p>
+                <button class="play-btn" data-url="https://s26-cse-334-7.onrender.com/">Play Now</button>
                 <div class="game-platforms">
                     <div class="platform-icon" data-label="Desktop"><span>🖥️</span></div>
                     <div class="platform-icon" data-label="Mobile"><span>📱</span></div>
