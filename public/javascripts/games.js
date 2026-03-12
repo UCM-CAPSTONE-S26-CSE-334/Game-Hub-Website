@@ -20,7 +20,7 @@
     }).join('');
 
     var safeTitle = game.title || 'Untitled Game';
-    var safeGenre = game.genre || 'General';
+    var safeTopic = game.topic || 'General';
     var safeDescription = game.description || '';
     var safeImage = game.imageUrl || '';
     var safeImageClass = imageClassFor(safeImage);
@@ -30,7 +30,7 @@
       + '<div class="game-image"><img src="' + safeImage + '" alt="' + safeTitle + '" class="' + safeImageClass + '"></div>'
       + '<div class="game-info">'
       + '<div class="game-title">' + safeTitle + '</div>'
-      + '<div class="game-genre">' + safeGenre + '</div>'
+      + '<div class="game-topic">' + safeTopic + '</div>'
       + '<p class="game-description">' + safeDescription + '</p>'
       + '<button class="play-btn" data-url="' + safeUrl + '">Play Now</button>'
       + '<div class="game-platforms">' + platformHtml + '</div>'
@@ -95,24 +95,24 @@
     var root = document.getElementById('topics-root');
     if (!root) return;
 
-    var byGenre = {};
+    var byTopic = {};
     games.filter(function (game) {
       return game.active;
     }).forEach(function (game) {
-      var key = game.genre || 'General';
-      if (!byGenre[key]) byGenre[key] = [];
-      byGenre[key].push(game);
+      var key = game.topic || 'General';
+      if (!byTopic[key]) byTopic[key] = [];
+      byTopic[key].push(game);
     });
 
-    var genreHtml = Object.keys(byGenre).map(function (genre) {
-      var cards = byGenre[genre].map(gameCard).join('');
-      return '<section class="topic-section" data-topic="' + genre + '">'
-        + '<h2 class="section-title">' + genre + '</h2>'
+    var topicHtml = Object.keys(byTopic).map(function (topic) {
+      var cards = byTopic[topic].map(gameCard).join('');
+      return '<section class="topic-section" data-topic="' + topic + '">'
+        + '<h2 class="section-title">' + topic + '</h2>'
         + '<div class="games-grid">' + cards + '</div>'
         + '</section>';
     }).join('');
 
-    root.innerHTML = genreHtml;
+    root.innerHTML = topicHtml;
     addPlayHandlers(root);
 
     var input = document.querySelector('header .search-bar input');
