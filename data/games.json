@@ -31,5 +31,16 @@
     "platforms": ["Desktop", "Mobile"],
     "tags": [],
     "active": true
+  },
+  {
+    "title": "Calculus Combine Game",
+    "slug": "calculus-combine-game",
+    "topic": "Math",
+    "description": "Solve math equations for the chance of making combination attacks to damage your opponent.",
+    "imageUrl": "/images/calculus-combine.png",
+    "playExternalUrl": "https://s26-cse-334-7.onrender.com/",
+    "platforms": ["Desktop", "Mobile"],
+    "tags": [],
+    "active": true
   }
 ]
