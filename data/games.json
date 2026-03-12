@@ -5,7 +5,7 @@
     "topic": "Natural Science",
     "description": "Build an ecosystem inside a simulation and observe cause and effect.",
     "imageUrl": "/images/ecosystem.png",
-    "playExternalUrl": "",
+    "playExternalUrl": "https://s26-cse-334-6.onrender.com/",
     "platforms": ["Desktop"],
     "tags": [],
     "active": true
