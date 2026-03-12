@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+*.gz
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test and coverage output
+.nyc_output/
+coverage/
+
+# Runtime artifacts
+pids/
+*.pid
+*.pid.lock
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# SQLite and local DB artifacts
+*.db
+*.sqlite
+*.sqlite3
+
+# OS and editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# Benchmarking
+benchmarks/graphs/
+

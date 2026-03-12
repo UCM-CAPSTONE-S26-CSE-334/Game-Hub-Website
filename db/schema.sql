@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS games (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  slug TEXT NOT NULL UNIQUE,
+  topic TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  image_url TEXT NOT NULL DEFAULT '',
+  play_external_url TEXT NOT NULL DEFAULT '',
+  platforms TEXT NOT NULL DEFAULT '[]',
+  tags TEXT NOT NULL DEFAULT '[]',
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_games_topic ON games(topic);
+CREATE INDEX IF NOT EXISTS idx_games_active ON games(active);
+
+CREATE TRIGGER IF NOT EXISTS trg_games_updated_at
+AFTER UPDATE ON games
+FOR EACH ROW
+BEGIN
+  UPDATE games SET updated_at = CURRENT_TIMESTAMP WHERE id = OLD.id;
+END;

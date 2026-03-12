@@ -1,0 +1,46 @@
+[
+  {
+    "title": "Ecosystem Simulation",
+    "slug": "ecosystem-simulation",
+    "topic": "Natural Science",
+    "description": "Build an ecosystem inside a simulation and observe cause and effect.",
+    "imageUrl": "/images/ecosystem.png",
+    "playExternalUrl": "https://s26-cse-334-6.onrender.com/",
+    "platforms": ["Desktop"],
+    "tags": [],
+    "active": true
+  },
+  {
+    "title": "Growth Function Fight Club",
+    "slug": "growth-function-fight-club",
+    "topic": "Math",
+    "description": "Practice growth functions through quick battles.",
+    "imageUrl": "/images/chart.png",
+    "playExternalUrl": "https://growthfunctionfightclub.onrender.com/",
+    "platforms": ["Desktop", "Mobile"],
+    "tags": [],
+    "active": true
+  },
+  {
+    "title": "Slope Car Game",
+    "slug": "slope-car-game",
+    "topic": "Math",
+    "description": "Control a car by adjusting slope correctly in this interactive math game.",
+    "imageUrl": "/images/slope-car-game.png",
+    "playExternalUrl": "https://tryorse.github.io/ucm-cse120-project-prototype-game.io/",
+    "platforms": ["Desktop", "Mobile"],
+    "tags": [],
+    "active": true
+  },
+  {
+    "title": "Calculus Combine Game",
+    "slug": "calculus-combine-game",
+    "topic": "Math",
+    "description": "Solve math equations for the chance of making combination attacks to damage your opponent.",
+    "imageUrl": "/images/calculus-combine.png",
+    "playExternalUrl": "https://s26-cse-334-7.onrender.com/",
+    "platforms": ["Desktop", "Mobile"],
+    "tags": [],
+    "active": true
+  }
+]
