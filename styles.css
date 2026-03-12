@@ -160,6 +160,12 @@ nav {
     font-size: 3rem;
 }
 
+.game-image img {
+    max-width: 100%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
 .game-info {
     padding: 1.5rem;
 }
@@ -286,21 +292,6 @@ nav {
     color: #1a1a2e;
 }
 
-/* ===== Images ===== */
-.ecosystem-image {
-    width: 250px;
-    height: auto;
-}
-
-.growth-function-image {
-    width: 300px;
-    height: auto;
-}
-
-.slope-image {
-    width: auto;
-    height: 175px;
-}
 
 /* ===== Footer ===== */
 footer {
