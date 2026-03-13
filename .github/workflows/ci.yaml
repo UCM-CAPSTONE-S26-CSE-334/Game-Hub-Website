@@ -1,0 +1,43 @@
+name: Node.js CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x' # Use the version matching your dev environment
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci # Uses package-lock.json for reliable builds
+
+    - name: Start the Express server in the background
+      # We use '&' to run the server in the background so the pipeline can continue to the testing steps
+      run: npm start &
+      env:
+        PORT: 3000
+        # Add any necessary database environment variables here if your db module requires them
+        # DB_URL: sqlite://memory 
+
+    - name: Wait for server to be ready
+      # wait-on will poll the URL until it gets a 200 OK response (helpful since your db.initializeDatabase() might take a second)
+      run: npx wait-on http://localhost:3000/ -t 10000
+
+    - name: Test Root Page (HTML)
+      # --fail tells curl to return a non-zero exit code if the HTTP status is not 200-series
+      run: curl --fail http://localhost:3000/
+
+    - name: Test API Endpoint (JSON)
+      run: curl --fail http://localhost:3000/api/games
