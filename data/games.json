@@ -42,5 +42,16 @@
     "platforms": ["Desktop", "Mobile"],
     "tags": [],
     "active": true
+  },
+  {
+    "title": "Line Game",
+    "slug": "line-game",
+    "topic": "Math",
+    "description": "Place and Modify Graphed Math Equations to lead a ball to a designated target",
+    "imageUrl": "/images/line-game.png",
+    "playExternalUrl": " https://s26-cse-334-11.onrender.com/",
+    "platforms": ["Desktop", "Mobile"],
+    "tags": [],
+    "active": true
   }
 ]
