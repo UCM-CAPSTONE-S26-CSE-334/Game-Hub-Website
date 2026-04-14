@@ -3,6 +3,12 @@
     return (value || '').toLowerCase().trim();
   }
 
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  }
+
   function imageClassFor(url) {
     if (url.indexOf('ecosystem') >= 0) return 'ecosystem-image';
     if (url.indexOf('chart') >= 0) return 'growth-function-image';
@@ -16,15 +22,16 @@
 
   function gameCard(game) {
     var platformHtml = (game.platforms || []).map(function (platform) {
-      return '<div class="platform-icon" data-label="' + platform + '"><span>' + platformIcon(platform) + '</span></div>';
+      var safePlatform = escapeHtml(platform);
+      return '<div class="platform-icon" data-label="' + safePlatform + '"><span>' + platformIcon(platform) + '</span></div>';
     }).join('');
 
-    var safeTitle = game.title || 'Untitled Game';
-    var safeTopic = game.topic || 'General';
-    var safeDescription = game.description || '';
-    var safeImage = game.imageUrl || '';
-    var safeImageClass = imageClassFor(safeImage);
-    var safeUrl = game.playExternalUrl || '';
+    var safeTitle = escapeHtml(game.title || 'Untitled Game');
+    var safeTopic = escapeHtml(game.topic || 'General');
+    var safeDescription = escapeHtml(game.description || '');
+    var safeImage = escapeHtml(game.imageUrl || '');
+    var safeImageClass = imageClassFor(game.imageUrl || '');
+    var safeUrl = escapeHtml(game.playExternalUrl || '');
 
     return '<div class="game-card" data-title="' + safeTitle + '">'
       + '<div class="game-image"><img src="' + safeImage + '" alt="' + safeTitle + '" class="' + safeImageClass + '"></div>'
