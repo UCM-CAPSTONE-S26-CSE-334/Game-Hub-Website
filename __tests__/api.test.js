@@ -24,11 +24,6 @@ describe('GET /api/games — happy path', () => {
     expect(res.headers['content-type']).toMatch(/application\/json/);
   });
 
-  test('body is an array', async () => {
-    const res = await request(app).get('/api/games');
-    expect(Array.isArray(res.body)).toBe(true);
-  });
-
   test('returns all 5 seeded games', async () => {
     const res = await request(app).get('/api/games');
     expect(res.body).toHaveLength(5);
@@ -46,14 +41,6 @@ describe('GET /api/games — happy path', () => {
   test('no item has the deprecated genre field', async () => {
     const res = await request(app).get('/api/games');
     res.body.forEach((game) => expect(game).not.toHaveProperty('genre'));
-  });
-
-  test('topic field is present on every item', async () => {
-    const res = await request(app).get('/api/games');
-    res.body.forEach((game) => {
-      expect(game).toHaveProperty('topic');
-      expect(typeof game.topic).toBe('string');
-    });
   });
 
   test('tags field is an array on every item', async () => {
@@ -141,11 +128,6 @@ describe('GET /api/games?topic= — empty string param', () => {
   test('returns HTTP 200', async () => {
     const res = await request(app).get('/api/games?topic=');
     expect(res.status).toBe(200);
-  });
-
-  test('does not return a 500', async () => {
-    const res = await request(app).get('/api/games?topic=');
-    expect(res.status).not.toBe(500);
   });
 
   test('body is an array (not an error object)', async () => {

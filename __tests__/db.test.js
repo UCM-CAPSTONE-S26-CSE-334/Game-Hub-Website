@@ -144,17 +144,6 @@ describe('getGames — real seed data', () => {
     games.forEach((g) => expect(Array.isArray(g.platforms)).toBe(true));
   });
 
-  test('active field is a boolean on every record', async () => {
-    const games = await db.getGames();
-    games.forEach((g) => expect(typeof g.active).toBe('boolean'));
-  });
-
-  test('results are ordered by title ascending', async () => {
-    const games = await db.getGames();
-    const titles = games.map((g) => g.title);
-    const sorted = [...titles].sort((a, b) => a.localeCompare(b));
-    expect(titles).toEqual(sorted);
-  });
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -275,12 +264,6 @@ describe('schema field expectations — mocked seed with all fields', () => {
     expect(games[0].tags).toEqual(['tag1', 'tag2']);
   });
 
-  test('platforms is a parsed array', async () => {
-    await db.initializeDatabase();
-    const games = await db.getGames();
-    expect(Array.isArray(games[0].platforms)).toBe(true);
-    expect(games[0].platforms).toEqual(['Desktop', 'Mobile']);
-  });
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

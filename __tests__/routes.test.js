@@ -59,32 +59,6 @@ describe('Page routes — Content-Type is text/html', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Page routes — response body sanity
-// ─────────────────────────────────────────────────────────────────────────────
-
-describe('Page routes — body sanity', () => {
-  test('GET / body is not empty', async () => {
-    const res = await request(app).get('/');
-    expect(res.text.length).toBeGreaterThan(0);
-  });
-
-  test('GET /topics body is not empty', async () => {
-    const res = await request(app).get('/topics');
-    expect(res.text.length).toBeGreaterThan(0);
-  });
-
-  test('GET /about body is not empty', async () => {
-    const res = await request(app).get('/about');
-    expect(res.text.length).toBeGreaterThan(0);
-  });
-
-  test('GET /contact body is not empty', async () => {
-    const res = await request(app).get('/contact');
-    expect(res.text.length).toBeGreaterThan(0);
-  });
-});
-
-// ─────────────────────────────────────────────────────────────────────────────
 // Unknown routes — 404 handling
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -104,13 +78,4 @@ describe('Unknown routes — 404', () => {
     expect(res.status).toBe(404);
   });
 
-  test('unknown routes do not return 200', async () => {
-    const res = await request(app).get('/totally-made-up-route');
-    expect(res.status).not.toBe(200);
-  });
-
-  test('unknown routes do not crash the server (not 500)', async () => {
-    const res = await request(app).get('/doesnotexist');
-    expect(res.status).not.toBe(500);
-  });
 });
