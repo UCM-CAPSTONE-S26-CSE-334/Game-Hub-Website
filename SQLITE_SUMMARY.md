@@ -10,7 +10,7 @@ This project has now integrated SQLite as the backend data store for game metada
 - Game schema was updated from `genre` to `topic`.
 - A new `tags` array field was added to game records.
 - Frontend rendering/grouping now uses `topic`.
-- During testing, JSON changes can be reflected in SQLite on refresh-triggered API calls.
+- During development/testing, JSON changes are reflected in SQLite when reads run after seed file changes.
 
 ## Structural Restructuring
 
@@ -35,8 +35,8 @@ This project has now integrated SQLite as the backend data store for game metada
 - `GET /api/games` now returns rows sourced from SQLite.
 - Topic filtering is now query-param based via `?topic=<value>`.
 - Home and Topics pages still render dynamically from API data, but now group/filter by topic.
-- Startup flow ensures DB schema exists before serving requests.
-- Seed-to-DB sync logic supports iterative testing by picking up `games.json` edits.
+- Startup flow gates requests until DB initialization completes.
+- Seed-to-DB sync checks file modification time and applies updates when `games.json` changes.
 
 ## What Stayed Intentionally Simple
 - No auth/admin panel yet.

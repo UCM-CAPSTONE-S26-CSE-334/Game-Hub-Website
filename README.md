@@ -59,10 +59,10 @@ To see how effective game based learning is for STEM by creating a learning plat
 ### Software Stack / Technologies Used
 
 **Website** 
-- Front-End: HTML, JavaScript, CSS for largely static pages 
-- APIs: LLMs and other tools to drive gameplay 
-- Back-End: Node.js to handle game info and LLM APIs 
-- Database: SQLite, store game metadata / searching 
+- Front-End: Route-served static HTML, JavaScript, and CSS 
+- APIs: Express `GET /api/games` for game catalog data 
+- Back-End: Node.js + Express for routing and API delivery 
+- Database: SQLite (`data/games.sqlite`) with JSON seed sync from `data/games.json` 
 
 **Games** 
 - HTML/CSS (Simple Games) Optional individual JavaScript scripts 
@@ -72,20 +72,35 @@ To see how effective game based learning is for STEM by creating a learning plat
 
 ## Quickstart
 
-Summary for developers with links to setup, build, test instructions in wiki or docs.
+Run the STEM Game Hub locally and verify core routes/API behavior.
 
 ### Instructions
 
-1. Click "Use this template" on GitHub to create your private repository.
-2. Clone your repo locally.
-3. Fill in the metadata table above.
-4. Create an initial branch (e.g., `setup`), never commit directly to `main` (unless instructed).
-5. Open an Issue for each lab / feature before starting work.
-6. Use Pull Requests to merge changes (each PR should reference at least one Issue).
+1. Clone the repository and install dependencies with `npm ci`.
+2. Start the app with `npm start`.
+3. Open `http://localhost:3000` and verify key routes:
+	- `/`
+	- `/topics`
+	- `/about`
+	- `/contact`
+4. Verify API response at `http://localhost:3000/api/games`.
+5. To update game catalog data during development, edit `data/games.json` and reload a page that fetches `/api/games`.
+6. Follow issue-first workflow and semantic commits before opening a PR.
 
 ## Structure
 
-Include: what constitutes passing (e.g., all tests green, coverage threshold).
+Current project layout and passing baseline:
+- `app.js`, `bin/www`: Express app bootstrap and server startup.
+- `routes/index.js`: Page routes and `GET /api/games` endpoint.
+- `db/index.js`, `db/schema.sql`: SQLite initialization, schema, and seed sync behavior.
+- `public/pages`, `public/javascripts`, `public/stylesheets`: Route-served pages and frontend behavior.
+- `data/games.json`: Seed source of truth during development.
+
+Current passing baseline:
+- App boots without startup errors.
+- Core routes (`/`, `/topics`, `/about`, `/contact`) return successfully.
+- `GET /api/games` returns valid JSON payload from SQLite-backed reads.
+- CI smoke workflow passes route and API curl checks.
 
 ## Coding & Collaboration Conventions
 

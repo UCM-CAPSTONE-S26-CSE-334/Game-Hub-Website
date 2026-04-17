@@ -7,10 +7,11 @@ This project moved from a static HTML prototype (in `original_files/`) to an Exp
 - The app now serves core pages through Express routes instead of opening `.html` files directly.
 - Prototype assets (CSS and images) were reorganized into Express static directories (`public/`).
 - Game metadata was extracted into a JSON seed file (`data/games.json`) instead of being hardcoded in multiple page scripts.
-- A new lightweight API endpoint (`/api/games`) was added to provide game data to the frontend.
-- Home and Topics pages now render game cards dynamically from API data.
+- A lightweight API endpoint (`/api/games`) now provides game data to the frontend.
+- Runtime reads now flow through SQLite with seed synchronization from `data/games.json`.
+- Home and Topics pages render game cards dynamically from API data.
 - External game links were standardized to open in a new tab.
-- Contact page behavior was simplified to static info only for this phase.
+- Contact page is currently a static information page for this phase.
 
 ## Structural Restructuring
 
@@ -33,18 +34,20 @@ This project moved from a static HTML prototype (in `original_files/`) to an Exp
   - `public/images/` (game images)
   - `public/javascripts/` (shared frontend logic)
 - Game source of truth is centralized in:
-  - `data/games.json`
+  - `data/games.json` (seed source)
+- Runtime game reads come from:
+  - `data/games.sqlite` via `db/index.js`
 
 ## Key Behavioral Changes
 - Search/filter behavior now runs against dynamically rendered cards from API data.
-- Topics page grouping is generated from game genres in JSON data.
+- Topics page grouping is generated from game topics returned by the API.
 - Game launch buttons open external hosts in a new browser tab.
 - Missing external URLs now fail more gracefully than the original hardcoded behavior.
 
 ## What Stayed Intentionally Simple
 - No authentication or user accounts.
 - No admin dashboard.
-- No database integration yet (JSON seed file only).
+- No public game write endpoints yet (create/update/delete not exposed).
 - No backend contact form submission flow.
 - No local game bundle hosting pipeline yet.
 
@@ -58,7 +61,7 @@ This implementation prioritizes a low-risk migration path:
 ## Planned / Recommended Future Improvements
 
 ### Data and Backend
-- Replace JSON seed with SQLite or PostgreSQL once schema is finalized.
+- Introduce explicit write workflows so production content does not rely on seed sync behavior.
 - Add a data/service layer to isolate storage access from route handlers.
 - Add CRUD endpoints for game catalog management.
 
@@ -74,6 +77,7 @@ This implementation prioritizes a low-risk migration path:
 
 ## Practical Notes for Team Members
 - To add a new game now, edit `data/games.json`.
+- SQLite sync is triggered at startup and before reads when seed mtime changes.
 - Keep image assets in `public/images/` and reference them as `/images/<file>`.
 - Keep page links route-based (`/topics`, `/about`, etc.), not file-based links.
 
