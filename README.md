@@ -62,7 +62,8 @@ To see how effective game based learning is for STEM by creating a learning plat
 - Front-End: Route-served static HTML, JavaScript, and CSS 
 - APIs: Express `GET /api/games` for game catalog data 
 - Back-End: Node.js + Express for routing and API delivery 
-- Database: SQLite (`data/games.sqlite`) with JSON seed sync from `data/games.json` 
+- Database: SQLite (`data/games.sqlite`) with JSON seed sync from `data/games.json`
+- Testing: Jest (unit + coverage) + Supertest (HTTP assertions), in-memory SQLite isolation 
 
 **Games** 
 - HTML/CSS (Simple Games) Optional individual JavaScript scripts 
@@ -87,6 +88,20 @@ Run the STEM Game Hub locally and verify core routes/API behavior.
 5. To update game catalog data during development, edit `data/games.json` and reload a page that fetches `/api/games`.
 6. Follow issue-first workflow and semantic commits before opening a PR.
 
+### Running Tests
+
+Run the full unit test suite with coverage:
+```bash
+npm test
+```
+
+Watch mode for active development:
+```bash
+npm run test:watch
+```
+
+Tests use an in-memory SQLite database — `data/games.sqlite` is never touched. Coverage is reported automatically at the end of each run.
+
 ## Structure
 
 Current project layout and passing baseline:
@@ -95,12 +110,17 @@ Current project layout and passing baseline:
 - `db/index.js`, `db/schema.sql`: SQLite initialization, schema, and seed sync behavior.
 - `public/pages`, `public/javascripts`, `public/stylesheets`: Route-served pages and frontend behavior.
 - `data/games.json`: Seed source of truth during development.
+- `__tests__/db.test.js`: Unit tests for DB initialization, seed sync (insert/upsert/removal), and query behavior.
+- `__tests__/api.test.js`: HTTP-level tests for `GET /api/games` — happy path, topic filter, edge cases, and SQL injection safety.
+- `__tests__/routes.test.js`: Smoke tests for all page routes and 404 handling.
+- `jest.setup.js`: Sets `DB_PATH=':memory:'` so tests never touch the production SQLite file.
 
 Current passing baseline:
 - App boots without startup errors.
 - Core routes (`/`, `/topics`, `/about`, `/contact`) return successfully.
 - `GET /api/games` returns valid JSON payload from SQLite-backed reads.
 - CI smoke workflow passes route and API curl checks.
+- 66 unit tests pass across 3 suites with ~85% overall coverage (`npm test`).
 
 ## Coding & Collaboration Conventions
 

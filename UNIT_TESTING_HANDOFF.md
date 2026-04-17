@@ -58,15 +58,50 @@ npm install --save-dev jest supertest
 ```
 
 ### In-memory DB isolation
-Tests must **not** read from or write to `data/games.sqlite`. The DB module must be configured to use an in-memory SQLite database during tests. Do this via an environment variable or by passing a path option into the DB module. If the DB module does not currently support this, make the minimal change to support it — but do not alter the production code path.
+Tests must **not** read from or write to `data/games.sqlite`. The DB module must be configured to use an in-memory SQLite database during tests.
 
-Set the following before tests run:
+**This requires a one-line change to `db/index.js`.** The current code hardcodes the DB path at module load time:
+```js
+// current (line 5 of db/index.js)
+var dbFilePath = path.join(__dirname, '..', 'data', 'games.sqlite');
+```
+Replace it with:
+```js
+var dbFilePath = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'games.sqlite');
+```
+This is the only production code change permitted. It does not alter the production code path when `DB_PATH` is unset.
+
+Then set the following before tests run:
 ```js
 process.env.NODE_ENV = 'test';
 process.env.DB_PATH = ':memory:';
 ```
 
-Use a global Jest setup file (`jest.setup.js`) if needed, referenced via `"globalSetup"` or `"setupFiles"` in the Jest config.
+Use a global Jest setup file (`jest.setup.js`) referenced via `"setupFiles"` in the Jest config. **Do not use `"globalSetup"`** — it runs in a separate Node.js context and env vars set there do not propagate to test workers. `"setupFiles"` runs inside each worker before tests execute.
+
+### Test isolation — resetting the DB singleton
+
+`db/index.js` holds a module-level `dbInstance` singleton. Once opened, the same connection is reused for all calls in the process. Without resetting it, tests across files (or across `beforeEach` blocks) will share DB state.
+
+To fix this, export a `closeDatabase()` function from `db/index.js`:
+```js
+async function closeDatabase() {
+  if (!dbInstance) return;
+  await new Promise(function (resolve, reject) {
+    dbInstance.close(function (err) { if (err) reject(err); else resolve(); });
+  });
+  dbInstance = null;
+  lastSeedMtimeMs = null;
+}
+
+module.exports = {
+  initializeDatabase,
+  getGames,
+  closeDatabase,
+  paths: { dbFilePath, seedPath, schemaPath }
+};
+```
+Call `closeDatabase()` in an `afterAll` (or `afterEach`) block in every test file that touches the DB. This is the second and final permitted change to production code.
 
 ---
 
@@ -83,28 +118,31 @@ These tests cover `db/index.js` directly. They are the highest-value tests in th
 **What to test and what correct behavior looks like:**
 
 #### Schema initialization
-- Calling `initDB()` (or equivalent) should result in a `games` table existing in the DB.
+- Calling `initializeDatabase()` should result in a `games` table existing in the DB.
 - Calling it twice (idempotent check) should not throw an error or duplicate the table.
 
 #### Seed sync — insert
-- Given a valid seed array with one or more game objects, `syncSeed()` (or equivalent) should insert those records into the DB.
-- After sync, `getGames()` (or equivalent) should return all seeded records.
-- Record count should match the seed input exactly.
+- `initializeDatabase()` reads `data/games.json` and syncs it into the DB automatically. There is no public `syncSeed()` function — seed sync is tested indirectly through `initializeDatabase()` + `getGames()`.
+- After `initializeDatabase()`, `getGames()` should return all records present in `data/games.json`.
+- Record count should match the number of entries in `data/games.json` (currently **5**).
+- To test insert/upsert/removal in isolation, mock `fs.readFile` (via `jest.mock('fs/promises')`) to inject a controlled seed array instead of reading from disk. This lets you test sync behavior without depending on the real seed file.
 
 #### Seed sync — upsert
-- If `syncSeed()` is called twice with the same data, there should be no duplicate records.
-- If a field on an existing record changes (e.g., `title` is updated), the updated value should be reflected after the second sync.
+- **Do not use `jest.resetModules()` between syncs.** Resetting the module clears `dbInstance = null`, creating a fresh `:memory:` DB — all previously inserted rows are lost, making upsert verification impossible.
+- Instead, keep the same DB instance and trigger a re-sync by mocking `fs.stat` to return a **different mtime** on the second call. `syncGamesFromSeedIfChanged` compares the mtime and re-runs the sync when it changes.
+- Mock `fs.readFile` so the schema read returns the real schema SQL (via `jest.requireActual` or Node's sync `readFileSync` before any mock is applied), the first seed read returns seed V1 (one game, `title: 'Original'`), and the second seed read returns seed V2 (same slug, `title: 'Updated'`).
+- Call `initializeDatabase()` (seeds V1, mtime=1000). Then call `getGames()` — it triggers `syncGamesFromSeedIfChanged` which detects mtime=2000 and re-syncs with V2. Assert: one record, title is `'Updated'`, no duplicates.
 
 #### Seed sync — removal
-- If a record is present in the DB but absent from the seed array passed to `syncSeed()`, it should be removed from the DB after sync.
-- Remaining records not in the removal set should be unaffected.
+- Same mtime-based approach. Mock `fs.readFile` to return a two-game seed on first call and a one-game seed on second call. Mock `fs.stat` to return a new mtime on the second call.
+- Call `initializeDatabase()` (seeds 2 games). Call `getGames()` — triggers re-sync with 1-game seed. Assert: only 1 record remains, the removed slug is absent, the retained record is unaffected.
 
 #### Query — all games
 - `getGames()` with no arguments should return all records in the DB.
-- Each returned record should include at minimum: `title`, `topic`, `url`, `active`.
+- Each returned record should include at minimum: `title`, `topic`, `playExternalUrl`, `active`.
 
 #### Query — topic filter
-- `getGames({ topic: 'math' })` (or equivalent query-param-based filter) should return only records whose `topic` matches.
+- `getGames('math')` should return only records whose `topic` matches (case-insensitive).
 - It should return an empty array (not an error) when no records match the given topic.
 
 #### Query — empty DB
@@ -126,7 +164,7 @@ Use `supertest` to test HTTP behavior. Import `app` from `app.js`. Do not start 
 - Should return HTTP `200`.
 - Response `Content-Type` should be `application/json`.
 - Response body should be an array.
-- Each item in the array should have at minimum: `title`, `topic`, `url`.
+- Each item in the array should have at minimum: `title`, `topic`, `playExternalUrl`.
 
 #### `GET /api/games?topic=<valid>` — topic filter
 - Should return HTTP `200`.
@@ -186,11 +224,33 @@ Do not add tests solely to inflate coverage. Every test should assert something 
 
 ---
 
+## CI Integration
+
+`.github/workflows/ci.yaml` currently runs only curl smoke tests — it has no `npm test` step. After adding Jest, add the following step to the workflow **after `npm ci` and before starting the Express server**:
+
+```yaml
+- name: Run unit tests
+  run: npm test
+```
+
+Also commit the updated `package-lock.json` (generated by `npm install --save-dev jest supertest`) so `npm ci` in CI can install the devDependencies.
+
+---
+
+## Permitted Production Code Changes
+
+Two minimal changes to production code are required and explicitly permitted:
+
+1. **`db/index.js` line 5** — read `DB_PATH` from the environment (see Setup above)
+2. **`db/index.js` exports** — add a `closeDatabase()` function (see Test isolation above)
+
+No other production code should be modified.
+
 ## Files to Leave Untouched
 
 - `bin/www` — server bootstrap, not unit-testable
 - `public/` — static assets, no logic
-- `data/games.json` — seed data, not code
+- `data/games.json` — seed data, not code (mock `fs.readFile` in tests instead)
 - `db/schema.sql` — SQL schema, not code
 
 ---

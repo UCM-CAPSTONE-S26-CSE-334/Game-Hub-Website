@@ -23,6 +23,9 @@ jobs:
     - name: Install dependencies
       run: npm ci # Uses package-lock.json for reliable builds
 
+    - name: Run unit tests
+      run: npm test
+
     - name: Start the Express server in the background
       # We use '&' to run the server in the background so the pipeline can continue to the testing steps
       run: npm start &

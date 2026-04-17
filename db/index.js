@@ -2,7 +2,7 @@ var fs = require('fs/promises');
 var path = require('path');
 var sqlite3 = require('sqlite3').verbose();
 
-var dbFilePath = path.join(__dirname, '..', 'data', 'games.sqlite');
+var dbFilePath = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'games.sqlite');
 var schemaPath = path.join(__dirname, 'schema.sql');
 var seedPath = path.join(__dirname, '..', 'data', 'games.json');
 
@@ -238,9 +238,19 @@ async function getGames(topicFilter) {
   return rows.map(mapGameRow);
 }
 
+async function closeDatabase() {
+  if (!dbInstance) return;
+  await new Promise(function (resolve, reject) {
+    dbInstance.close(function (err) { if (err) reject(err); else resolve(); });
+  });
+  dbInstance = null;
+  lastSeedMtimeMs = null;
+}
+
 module.exports = {
   initializeDatabase: initializeDatabase,
   getGames: getGames,
+  closeDatabase: closeDatabase,
   paths: {
     dbFilePath: dbFilePath,
     seedPath: seedPath,
