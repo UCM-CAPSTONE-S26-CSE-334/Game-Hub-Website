@@ -88,7 +88,7 @@ Exit:
 |---|---|---|---|---|---|---|---|---|---|---|
 | FE-01 | Frontend | Normalize nav/header behavior across pages | P0 | Planned | Unassigned | Unassigned | None | M1 | - | Links route correctly, mobile layout verified, no conflicting nav behavior |
 | FE-02 | Frontend | Render index game cards from API | P0 | Planned | Unassigned | Unassigned | BE-01, DATA-01 | M2 | - | Cards render from API, empty state handled, no runtime errors |
-| FE-03 | Frontend | Render topics grouped by genre with search | P1 | Planned | Unassigned | Unassigned | BE-01, DATA-01 | M2 | - | Topic sections render, search works, no layout breakage |
+| FE-03 | Frontend | Render topics grouped by topic with search | P1 | Planned | Unassigned | Unassigned | BE-01, DATA-01 | M2 | - | Topic sections render, search works, no layout breakage |
 | FE-04 | Frontend | Add unavailable-link fallback UX | P1 | Backlog | Unassigned | Unassigned | FE-02 | M3 | - | Broken/unavailable game links show clear user message |
 | FE-05 | Frontend | Consolidate duplicate page styles safely | P2 | Backlog | Unassigned | Unassigned | FE-01 | M3 | - | Shared styles centralized with no visible regressions |
 
@@ -111,7 +111,7 @@ Exit:
 ### Game Integration
 | ID | Workstream | Task Summary | Priority | Status | Owner | Backup | Dependencies | Milestone | Issue/PR | DoD |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GI-01 | Integration | Define canonical game metadata template | P1 | Planned | Unassigned | Unassigned | DATA-01 | M2 | - | Template covers title/slug/genre/image/url/platform/active |
+| GI-01 | Integration | Define canonical game metadata template | P1 | Planned | Unassigned | Unassigned | DATA-01 | M2 | - | Template covers title/slug/topic/image/url/platform/active |
 | GI-02 | Integration | Verify asset placement/naming conventions | P1 | Planned | Unassigned | Unassigned | GI-01 | M2 | - | All image paths resolve and naming rules are documented |
 | GI-03 | Integration | Add broken-link check to merge flow | P2 | Backlog | Unassigned | Unassigned | GI-01 | M3 | - | Invalid game URLs are detected before merge |
 
@@ -219,10 +219,17 @@ Checklist:
 - [ ] Post-launch backlog reprioritized
 
 ## Current Snapshot
-Date: 2026-03-10
+Date: 2026-04-17
 Active Milestone: M1
 Overall Status: Planned
 Near-Term Focus:
-- Finalize M1 route/UI consistency
-- Begin API contract hardening
-- Start SQLite migration implementation tasks
+- Align planning task statuses with implemented baseline through issue/PR linkage
+- Harden `/api/games` validation and API-specific error responses
+- Expand automated test coverage beyond current CI smoke checks
+
+Implementation Baseline (does not change task statuses above):
+- Core routes (`/`, `/topics`, `/about`, `/contact`) are route-served from `public/pages`
+- `GET /api/games` is live and currently reads from SQLite through the DB module
+- SQLite schema/init + seed sync from `data/games.json` is active at startup and on seed change
+- Home and Topics pages render game content dynamically from `/api/games`
+- CI currently runs route/API smoke checks via GitHub Actions workflow
