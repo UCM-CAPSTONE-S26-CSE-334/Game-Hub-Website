@@ -46,21 +46,21 @@ To see how effective game based learning is for STEM by creating a learning plat
 ### Features
 
 **Required** 
-- [ ] Games must educate a player in a STEM topic 
-- [ ] A subset of games must contain an AI component 
-- [ ] Games must be web compatible 
-- [ ] Games must be hosted on a central hub
+- [x] Games must educate a player in a STEM topic 
+- [x] A subset of games must contain an AI component 
+- [x] Games must be web compatible 
+- [x] Games must be hosted on a central hub
 
 **Bonus**
-- [ ] Integration of phone sensors in gameplay 
+- [x] Integration of phone sensors in gameplay 
 - [ ] Engagement metrics (number visits, average playtime, etc.) for educators to track student learning 
-- [ ] Non-web releases of games
+- [x] Non-web releases of games
 
 ### Software Stack / Technologies Used
 
 **Website** 
 - Front-End: Route-served static HTML, JavaScript, and CSS 
-- APIs: Express `GET /api/games` for game catalog data 
+- APIs: Express `GET /api/games` (game catalog) and `GET /api/game/:slug` (single game with detailed info) 
 - Back-End: Node.js + Express for routing and API delivery 
 - Database: SQLite (`data/games.sqlite`) with JSON seed sync from `data/games.json`
 - Testing: Jest (unit + coverage) + Supertest (HTTP assertions), in-memory SQLite isolation 
@@ -84,8 +84,11 @@ Run the STEM Game Hub locally and verify core routes/API behavior.
 	- `/topics`
 	- `/about`
 	- `/contact`
-4. Verify API response at `http://localhost:3000/api/games`.
-5. To update game catalog data during development, edit `data/games.json` and reload a page that fetches `/api/games`.
+	- `/gamePage?slug=ecosystem-simulation` (game detail page)
+4. Verify API responses:
+	- `http://localhost:3000/api/games` — full catalog
+	- `http://localhost:3000/api/game/ecosystem-simulation` — single game with `detailedGameInfo`
+5. To update game catalog data during development, edit `data/games.json` and reload a page that fetches `/api/games`. The `detailedGameInfo` field on each entry is served exclusively by `/api/game/:slug`.
 6. Follow issue-first workflow and semantic commits before opening a PR.
 
 ### Running Tests
@@ -106,21 +109,23 @@ Tests use an in-memory SQLite database — `data/games.sqlite` is never touched.
 
 Current project layout and passing baseline:
 - `app.js`, `bin/www`: Express app bootstrap and server startup.
-- `routes/index.js`: Page routes and `GET /api/games` endpoint.
-- `db/index.js`, `db/schema.sql`: SQLite initialization, schema, and seed sync behavior.
+- `routes/index.js`: Page routes, `GET /api/games` (catalog), and `GET /api/game/:slug` (single game).
+- `db/index.js`, `db/schema.sql`: SQLite initialization, schema, and seed sync behavior. `getGame(slug)` returns a single game including `detailedGameInfo`; `getGames()` omits it.
 - `public/pages`, `public/javascripts`, `public/stylesheets`: Route-served pages and frontend behavior.
-- `data/games.json`: Seed source of truth during development.
-- `__tests__/db.test.js`: Unit tests for DB initialization, seed sync (insert/upsert/removal), and query behavior.
-- `__tests__/api.test.js`: HTTP-level tests for `GET /api/games` — happy path, topic filter, edge cases, and SQL injection safety.
-- `__tests__/routes.test.js`: Smoke tests for all page routes and 404 handling.
+- `public/pages/gamePage.html` + `public/javascripts/gamePage.js`: Game detail page — two-column hero, full detailed info section, feedback button.
+- `data/games.json`: Seed source of truth during development. Each entry includes a `detailedGameInfo` string shown on the detail page.
+- `__tests__/db.test.js`: Unit tests for DB initialization, seed sync (insert/upsert/removal), query behavior, and `getGame` lookup.
+- `__tests__/api.test.js`: HTTP-level tests for `GET /api/games` and `GET /api/game/:slug` — happy path, topic filter, 404 handling, shape integrity, and SQL injection safety.
+- `__tests__/routes.test.js`: Smoke tests for all page routes (including `/gamePage`) and 404 handling.
 - `jest.setup.js`: Sets `DB_PATH=':memory:'` so tests never touch the production SQLite file.
 
 Current passing baseline:
 - App boots without startup errors.
-- Core routes (`/`, `/topics`, `/about`, `/contact`) return successfully.
-- `GET /api/games` returns valid JSON payload from SQLite-backed reads.
-- CI smoke workflow passes route and API curl checks.
-- 66 unit tests pass across 3 suites with ~85% overall coverage (`npm test`).
+- Core routes (`/`, `/topics`, `/about`, `/contact`, `/gamePage`) return successfully.
+- `GET /api/games` returns catalog JSON without `detailedGameInfo`.
+- `GET /api/game/:slug` returns full game JSON including `detailedGameInfo`; unknown slugs return 404.
+- CI smoke workflow passes route and API curl checks, including the single-game endpoint and 404 assertion.
+- Unit tests pass across 3 suites with coverage (`npm test`).
 
 ## Coding & Collaboration Conventions
 
