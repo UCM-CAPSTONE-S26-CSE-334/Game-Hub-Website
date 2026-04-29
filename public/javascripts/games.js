@@ -32,8 +32,9 @@
     var safeImage = escapeHtml(game.imageUrl || '');
     var safeImageClass = imageClassFor(game.imageUrl || '');
     var safeUrl = escapeHtml(game.playExternalUrl || '');
+    var safeSlug = escapeHtml(game.slug || '');
 
-    return '<div class="game-card" data-title="' + safeTitle + '">'
+    return '<div class="game-card" data-title="' + safeTitle + '" data-slug="' + safeSlug + '">'
       + '<div class="game-image"><img src="' + safeImage + '" alt="' + safeTitle + '" class="' + safeImageClass + '"></div>'
       + '<div class="game-info">'
       + '<div class="game-title">' + safeTitle + '</div>'
@@ -46,15 +47,13 @@
   }
 
   function addPlayHandlers(root) {
-    var buttons = root.querySelectorAll('.play-btn');
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        var url = button.getAttribute('data-url');
-        if (!url) {
-          window.alert('This game is not available yet.');
-          return;
+    var cards = root.querySelectorAll('.game-card');
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var slug = card.getAttribute('data-slug');
+        if (slug) {
+          window.location.href = '/gamePage?slug=' + encodeURIComponent(slug);
         }
-        window.open(url, '_blank', 'noopener,noreferrer');
       });
     });
   }

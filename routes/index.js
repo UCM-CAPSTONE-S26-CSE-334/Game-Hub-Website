@@ -18,6 +18,10 @@ router.get('/about', function(req, res) {
   res.sendFile(path.join(pagesDir, 'about.html'));
 });
 
+router.get('/gamePage', function(req, res) {
+  res.sendFile(path.join(pagesDir, 'gamePage.html'));
+});
+
 router.get('/contact', function(req, res) {
   res.sendFile(path.join(pagesDir, 'contact.html'));
 });
