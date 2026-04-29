@@ -114,11 +114,12 @@ function normalizeSeedGame(game) {
     playExternalUrl: game.playExternalUrl || '',
     platforms: safeJsonArray(game.platforms),
     tags: safeJsonArray(game.tags),
-    active: game.active ? 1 : 0
+    active: game.active ? 1 : 0,
+    detailedGameInfo: game.detailedGameInfo || ''
   };
 }
 
-// Map raw DB row shape to the API response shape expected by the frontend.
+// Map raw DB row shape to the list API response (no detailedGameInfo).
 function mapGameRow(row) {
   return {
     title: row.title,
@@ -130,6 +131,14 @@ function mapGameRow(row) {
     platforms: safeJsonArray(row.platforms),
     tags: safeJsonArray(row.tags),
     active: !!row.active
+  };
+}
+
+// Map raw DB row shape including detailedGameInfo for the single-game endpoint.
+function mapGameRowFull(row) {
+  return {
+    ...mapGameRow(row),
+    detailedGameInfo: row.detailed_game_info || ''
   };
 }
 
@@ -154,7 +163,7 @@ async function syncGamesFromSeed(db) {
 
       await run(
         db,
-        'INSERT INTO games (title, slug, topic, description, image_url, play_external_url, platforms, tags, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(slug) DO UPDATE SET title = excluded.title, topic = excluded.topic, description = excluded.description, image_url = excluded.image_url, play_external_url = excluded.play_external_url, platforms = excluded.platforms, tags = excluded.tags, active = excluded.active',
+        'INSERT INTO games (title, slug, topic, description, image_url, play_external_url, platforms, tags, active, detailed_game_info) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(slug) DO UPDATE SET title = excluded.title, topic = excluded.topic, description = excluded.description, image_url = excluded.image_url, play_external_url = excluded.play_external_url, platforms = excluded.platforms, tags = excluded.tags, active = excluded.active, detailed_game_info = excluded.detailed_game_info',
         [
           game.title,
           game.slug,
@@ -164,7 +173,8 @@ async function syncGamesFromSeed(db) {
           game.playExternalUrl,
           JSON.stringify(game.platforms),
           JSON.stringify(game.tags),
-          game.active
+          game.active,
+          game.detailedGameInfo
         ]
       );
     }
@@ -213,6 +223,12 @@ async function initializeDatabase() {
   var db = await openDatabase();
   var schemaSql = await fs.readFile(schemaPath, 'utf8');
   await exec(db, schemaSql);
+  // Migration: add column to existing DB if it was created before this field existed.
+  try {
+    await run(db, "ALTER TABLE games ADD COLUMN detailed_game_info TEXT NOT NULL DEFAULT ''");
+  } catch (e) {
+    // Column already exists — safe to ignore.
+  }
   await syncGamesFromSeedIfChanged(db);
   return db;
 }
@@ -225,17 +241,30 @@ async function getGames(topicFilter) {
   if (!topicFilter) {
     rows = await all(
       db,
-      'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active FROM games ORDER BY title ASC'
+      'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active, detailed_game_info FROM games ORDER BY title ASC'
     );
   } else {
     rows = await all(
       db,
-      'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active FROM games WHERE LOWER(topic) = LOWER(?) ORDER BY title ASC',
+      'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active, detailed_game_info FROM games WHERE LOWER(topic) = LOWER(?) ORDER BY title ASC',
       [topicFilter]
     );
   }
 
   return rows.map(mapGameRow);
+}
+
+async function getGame(slug) {
+  var db = await openDatabase();
+  await syncGamesFromSeedIfChanged(db);
+
+  var row = await get(
+    db,
+    'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active, detailed_game_info FROM games WHERE slug = ?',
+    [slug]
+  );
+
+  return row ? mapGameRowFull(row) : null;
 }
 
 async function closeDatabase() {
@@ -250,6 +279,7 @@ async function closeDatabase() {
 module.exports = {
   initializeDatabase: initializeDatabase,
   getGames: getGames,
+  getGame: getGame,
   closeDatabase: closeDatabase,
   paths: {
     dbFilePath: dbFilePath,

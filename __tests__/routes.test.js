@@ -30,6 +30,11 @@ describe('Page routes — HTTP 200', () => {
     const res = await request(app).get('/contact');
     expect(res.status).toBe(200);
   });
+
+  test('GET /gamePage returns 200', async () => {
+    const res = await request(app).get('/gamePage');
+    expect(res.status).toBe(200);
+  });
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -54,6 +59,11 @@ describe('Page routes — Content-Type is text/html', () => {
 
   test('GET /contact serves text/html', async () => {
     const res = await request(app).get('/contact');
+    expect(res.headers['content-type']).toMatch(/text\/html/);
+  });
+
+  test('GET /gamePage serves text/html', async () => {
+    const res = await request(app).get('/gamePage');
     expect(res.headers['content-type']).toMatch(/text\/html/);
   });
 });
