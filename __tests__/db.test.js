@@ -70,8 +70,8 @@ describe('initializeDatabase', () => {
     await db.initializeDatabase();
     await db.initializeDatabase(); // same mtime → no re-sync, no error
     const games = await db.getGames();
-    // Real games.json currently has 5 entries
-    expect(games).toHaveLength(5);
+    // Real games.json currently has 7 entries
+    expect(games).toHaveLength(7);
   });
 });
 
@@ -83,9 +83,9 @@ describe('getGames — real seed data', () => {
   beforeAll(() => db.initializeDatabase());
   afterAll(() => db.closeDatabase());
 
-  test('returns all 5 games when called with no filter', async () => {
+  test('returns all 7 games when called with no filter', async () => {
     const games = await db.getGames();
-    expect(games).toHaveLength(5);
+    expect(games).toHaveLength(7);
   });
 
   test('returns only Math games for topic filter "Math"', async () => {
@@ -114,7 +114,7 @@ describe('getGames — real seed data', () => {
 
   test('empty string topic returns all games (treated as no filter)', async () => {
     const games = await db.getGames('');
-    expect(games).toHaveLength(5);
+    expect(games).toHaveLength(7);
   });
 
   test('each record has required fields', async () => {
@@ -264,6 +264,60 @@ describe('schema field expectations — mocked seed with all fields', () => {
     expect(games[0].tags).toEqual(['tag1', 'tag2']);
   });
 
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// getGame — single game lookup by slug
+// ─────────────────────────────────────────────────────────────────────────────
+
+describe('getGame — real seed data', () => {
+  beforeAll(() => db.initializeDatabase());
+  afterAll(() => db.closeDatabase());
+
+  test('returns an object for a known slug', async () => {
+    const game = await db.getGame('ecosystem-simulation');
+    expect(game).not.toBeNull();
+    expect(typeof game).toBe('object');
+  });
+
+  test('returned object has the correct slug', async () => {
+    const game = await db.getGame('ecosystem-simulation');
+    expect(game.slug).toBe('ecosystem-simulation');
+  });
+
+  test('returned object includes detailedGameInfo as a string', async () => {
+    const game = await db.getGame('ecosystem-simulation');
+    expect(game).toHaveProperty('detailedGameInfo');
+    expect(typeof game.detailedGameInfo).toBe('string');
+  });
+
+  test('returned object has all core fields', async () => {
+    const game = await db.getGame('ecosystem-simulation');
+    expect(game).toHaveProperty('title');
+    expect(game).toHaveProperty('slug');
+    expect(game).toHaveProperty('topic');
+    expect(game).toHaveProperty('description');
+    expect(game).toHaveProperty('imageUrl');
+    expect(game).toHaveProperty('playExternalUrl');
+    expect(game).toHaveProperty('active');
+  });
+
+  test('does not expose raw SQLite column names', async () => {
+    const game = await db.getGame('ecosystem-simulation');
+    expect(game).not.toHaveProperty('image_url');
+    expect(game).not.toHaveProperty('play_external_url');
+    expect(game).not.toHaveProperty('detailed_game_info');
+  });
+
+  test('returns null for an unknown slug', async () => {
+    const game = await db.getGame('does-not-exist');
+    expect(game).toBeNull();
+  });
+
+  test('getGames does not include detailedGameInfo', async () => {
+    const games = await db.getGames();
+    games.forEach((g) => expect(g).not.toHaveProperty('detailedGameInfo'));
+  });
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

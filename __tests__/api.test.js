@@ -24,9 +24,9 @@ describe('GET /api/games — happy path', () => {
     expect(res.headers['content-type']).toMatch(/application\/json/);
   });
 
-  test('returns all 5 seeded games', async () => {
+  test('returns all 7 seeded games', async () => {
     const res = await request(app).get('/api/games');
-    expect(res.body).toHaveLength(5);
+    expect(res.body).toHaveLength(7);
   });
 
   test('each item has title, topic, and playExternalUrl fields', async () => {
@@ -98,9 +98,9 @@ describe('GET /api/games?topic=Natural+Science', () => {
     res.body.forEach((game) => expect(game.topic).toBe('Natural Science'));
   });
 
-  test('returns 1 Natural Science game from seed data', async () => {
+  test('returns 2 Natural Science games from seed data', async () => {
     const res = await request(app).get('/api/games?topic=Natural+Science');
-    expect(res.body).toHaveLength(1);
+    expect(res.body).toHaveLength(2);
   });
 });
 
@@ -181,5 +181,108 @@ describe('Response shape integrity', () => {
       expect(game).toHaveProperty('imageUrl');
       expect(game).toHaveProperty('playExternalUrl');
     });
+  });
+
+  test('/api/games does not include detailedGameInfo on any item', async () => {
+    const res = await request(app).get('/api/games');
+    res.body.forEach((game) => expect(game).not.toHaveProperty('detailedGameInfo'));
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GET /api/game/:gameSlug — happy path
+// ─────────────────────────────────────────────────────────────────────────────
+
+describe('GET /api/game/:gameSlug — happy path', () => {
+  const SLUG = 'ecosystem-simulation';
+
+  test('returns HTTP 200 for a known slug', async () => {
+    const res = await request(app).get(`/api/game/${SLUG}`);
+    expect(res.status).toBe(200);
+  });
+
+  test('Content-Type is application/json', async () => {
+    const res = await request(app).get(`/api/game/${SLUG}`);
+    expect(res.headers['content-type']).toMatch(/application\/json/);
+  });
+
+  test('returns a single object, not an array', async () => {
+    const res = await request(app).get(`/api/game/${SLUG}`);
+    expect(res.body).toBeInstanceOf(Object);
+    expect(Array.isArray(res.body)).toBe(false);
+  });
+
+  test('returned game has the expected slug', async () => {
+    const res = await request(app).get(`/api/game/${SLUG}`);
+    expect(res.body.slug).toBe(SLUG);
+  });
+
+  test('returned game includes detailedGameInfo as a string', async () => {
+    const res = await request(app).get(`/api/game/${SLUG}`);
+    expect(res.body).toHaveProperty('detailedGameInfo');
+    expect(typeof res.body.detailedGameInfo).toBe('string');
+  });
+
+  test('returned game has all core fields', async () => {
+    const res = await request(app).get(`/api/game/${SLUG}`);
+    const game = res.body;
+    expect(game).toHaveProperty('title');
+    expect(game).toHaveProperty('slug');
+    expect(game).toHaveProperty('topic');
+    expect(game).toHaveProperty('description');
+    expect(game).toHaveProperty('imageUrl');
+    expect(game).toHaveProperty('playExternalUrl');
+    expect(game).toHaveProperty('active');
+  });
+
+  test('platforms and tags are arrays', async () => {
+    const res = await request(app).get(`/api/game/${SLUG}`);
+    expect(Array.isArray(res.body.platforms)).toBe(true);
+    expect(Array.isArray(res.body.tags)).toBe(true);
+  });
+
+  test('does not expose raw SQLite column names', async () => {
+    const res = await request(app).get(`/api/game/${SLUG}`);
+    expect(res.body).not.toHaveProperty('image_url');
+    expect(res.body).not.toHaveProperty('play_external_url');
+    expect(res.body).not.toHaveProperty('detailed_game_info');
+  });
+
+  test('works for every seeded slug', async () => {
+    const slugs = [
+      'ecosystem-simulation',
+      'growth-function-fight-club',
+      'slope-car-game',
+      'calculus-combine-game',
+      'line-game',
+      'terminal-velocity',
+      'agrovoltaic-simulator',
+    ];
+    for (const slug of slugs) {
+      const res = await request(app).get(`/api/game/${slug}`);
+      expect(res.status).toBe(200);
+      expect(res.body.slug).toBe(slug);
+    }
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GET /api/game/:gameSlug — not found
+// ─────────────────────────────────────────────────────────────────────────────
+
+describe('GET /api/game/:gameSlug — not found', () => {
+  test('returns HTTP 404 for an unknown slug', async () => {
+    const res = await request(app).get('/api/game/does-not-exist');
+    expect(res.status).toBe(404);
+  });
+
+  test('404 response body has an error field', async () => {
+    const res = await request(app).get('/api/game/does-not-exist');
+    expect(res.body).toHaveProperty('error');
+  });
+
+  test('404 response Content-Type is application/json', async () => {
+    const res = await request(app).get('/api/game/does-not-exist');
+    expect(res.headers['content-type']).toMatch(/application\/json/);
   });
 });
