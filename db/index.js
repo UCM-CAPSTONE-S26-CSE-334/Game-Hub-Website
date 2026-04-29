@@ -119,7 +119,7 @@ function normalizeSeedGame(game) {
   };
 }
 
-// Map raw DB row shape to the API response shape expected by the frontend.
+// Map raw DB row shape to the list API response (no detailedGameInfo).
 function mapGameRow(row) {
   return {
     title: row.title,
@@ -130,7 +130,14 @@ function mapGameRow(row) {
     playExternalUrl: row.play_external_url,
     platforms: safeJsonArray(row.platforms),
     tags: safeJsonArray(row.tags),
-    active: !!row.active,
+    active: !!row.active
+  };
+}
+
+// Map raw DB row shape including detailedGameInfo for the single-game endpoint.
+function mapGameRowFull(row) {
+  return {
+    ...mapGameRow(row),
     detailedGameInfo: row.detailed_game_info || ''
   };
 }
@@ -247,6 +254,19 @@ async function getGames(topicFilter) {
   return rows.map(mapGameRow);
 }
 
+async function getGame(slug) {
+  var db = await openDatabase();
+  await syncGamesFromSeedIfChanged(db);
+
+  var row = await get(
+    db,
+    'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active, detailed_game_info FROM games WHERE slug = ?',
+    [slug]
+  );
+
+  return row ? mapGameRowFull(row) : null;
+}
+
 async function closeDatabase() {
   if (!dbInstance) return;
   await new Promise(function (resolve, reject) {
@@ -259,6 +279,7 @@ async function closeDatabase() {
 module.exports = {
   initializeDatabase: initializeDatabase,
   getGames: getGames,
+  getGame: getGame,
   closeDatabase: closeDatabase,
   paths: {
     dbFilePath: dbFilePath,

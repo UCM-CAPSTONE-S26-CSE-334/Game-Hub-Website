@@ -32,4 +32,16 @@ router.get('/api/games', async function(req, res, next) {
   }
 });
 
+router.get('/api/game/:gameSlug', async function(req, res, next) {
+  try {
+    var game = await db.getGame(req.params.gameSlug);
+    if (!game) {
+      return res.status(404).json({ error: 'Game not found.' });
+    }
+    res.json(game);
+  } catch (err) {
+    next(err);
+  }
+});
+
 module.exports = router;
