@@ -114,7 +114,8 @@ function normalizeSeedGame(game) {
     playExternalUrl: game.playExternalUrl || '',
     platforms: safeJsonArray(game.platforms),
     tags: safeJsonArray(game.tags),
-    active: game.active ? 1 : 0
+    active: game.active ? 1 : 0,
+    detailedGameInfo: game.detailedGameInfo || ''
   };
 }
 
@@ -129,7 +130,8 @@ function mapGameRow(row) {
     playExternalUrl: row.play_external_url,
     platforms: safeJsonArray(row.platforms),
     tags: safeJsonArray(row.tags),
-    active: !!row.active
+    active: !!row.active,
+    detailedGameInfo: row.detailed_game_info || ''
   };
 }
 
@@ -154,7 +156,7 @@ async function syncGamesFromSeed(db) {
 
       await run(
         db,
-        'INSERT INTO games (title, slug, topic, description, image_url, play_external_url, platforms, tags, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(slug) DO UPDATE SET title = excluded.title, topic = excluded.topic, description = excluded.description, image_url = excluded.image_url, play_external_url = excluded.play_external_url, platforms = excluded.platforms, tags = excluded.tags, active = excluded.active',
+        'INSERT INTO games (title, slug, topic, description, image_url, play_external_url, platforms, tags, active, detailed_game_info) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(slug) DO UPDATE SET title = excluded.title, topic = excluded.topic, description = excluded.description, image_url = excluded.image_url, play_external_url = excluded.play_external_url, platforms = excluded.platforms, tags = excluded.tags, active = excluded.active, detailed_game_info = excluded.detailed_game_info',
         [
           game.title,
           game.slug,
@@ -164,7 +166,8 @@ async function syncGamesFromSeed(db) {
           game.playExternalUrl,
           JSON.stringify(game.platforms),
           JSON.stringify(game.tags),
-          game.active
+          game.active,
+          game.detailedGameInfo
         ]
       );
     }
@@ -213,6 +216,12 @@ async function initializeDatabase() {
   var db = await openDatabase();
   var schemaSql = await fs.readFile(schemaPath, 'utf8');
   await exec(db, schemaSql);
+  // Migration: add column to existing DB if it was created before this field existed.
+  try {
+    await run(db, "ALTER TABLE games ADD COLUMN detailed_game_info TEXT NOT NULL DEFAULT ''");
+  } catch (e) {
+    // Column already exists — safe to ignore.
+  }
   await syncGamesFromSeedIfChanged(db);
   return db;
 }
@@ -225,12 +234,12 @@ async function getGames(topicFilter) {
   if (!topicFilter) {
     rows = await all(
       db,
-      'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active FROM games ORDER BY title ASC'
+      'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active, detailed_game_info FROM games ORDER BY title ASC'
     );
   } else {
     rows = await all(
       db,
-      'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active FROM games WHERE LOWER(topic) = LOWER(?) ORDER BY title ASC',
+      'SELECT title, slug, topic, description, image_url, play_external_url, platforms, tags, active, detailed_game_info FROM games WHERE LOWER(topic) = LOWER(?) ORDER BY title ASC',
       [topicFilter]
     );
   }
