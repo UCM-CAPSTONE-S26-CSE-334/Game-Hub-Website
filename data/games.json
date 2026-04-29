@@ -58,5 +58,30 @@
     "platforms": ["Desktop", "Mobile"],
     "tags": [],
     "active": true
+  },
+  {
+    "title": "Terminal Velocity",
+    "slug": "terminal-velocity",
+    "topic": "Physics",
+    "description": "Solve physics problems, visually see the effects of your answers.",
+    "detailedGameInfo": "Terminal Velocity is a physics-based game where players solve problems related to motion and forces. The game provides visual feedback to help players understand the impact of their solutions.",
+    "imageUrl": "/images/terminal-velocity.png",
+    "playExternalUrl": "https://www.roblox.com/games/131767202732685/Terminal-Velocity",
+    "platforms": ["Mobile"],
+    "tags": [],
+    "active": true
+  },
+  {
+    "title": "Agrovoltaic Simulator",
+    "slug": "agrovoltaic-simulator",
+    "topic": "Natural Science",
+    "description": "Build an ecosystem inside a simulation and observe cause and effect.",
+    "detailedGameInfo": "Agrovoltaic Simulator is an interactive game where players design and manage a sustainable agricultural system that integrates solar energy production. Players must balance crop yields, energy generation, and environmental impact to create a thriving ecosystem. The game provides real-time feedback on the consequences of different management strategies, helping players understand the complex relationships between agriculture and renewable energy.",
+    "imageUrl": "/images/agrovoltaic-simulator.png",
+    "playExternalUrl": "https://agrovoltaic-farm-simulator.onrender.com/",
+    "platforms": ["Desktop", "Mobile"],
+    "tags": [],
+    "active": true
   }
+
 ]

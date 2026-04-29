@@ -6,7 +6,7 @@
   }
 
   function platformIcon(platform) {
-    return platform === 'Mobile' ? 'M' : 'D';
+    return platform === 'Mobile' ? '📱' : '💻';
   }
 
   function showError() {
