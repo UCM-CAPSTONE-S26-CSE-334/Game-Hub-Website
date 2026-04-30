@@ -82,6 +82,17 @@
     "platforms": ["Desktop", "Mobile"],
     "tags": [],
     "active": true
+  },
+  {
+    "title": "Vision for Newbies",
+    "slug": "vision-for-newbies",
+    "topic": "Engineering",
+    "description": "Learn about computer vision, beat challenges for rewards, and customize your robot friend!",
+    "detailedGameInfo": "Vision for Newbies is an engaging game designed to introduce beginners to the world of computer vision. Players will tackle various challenges that demonstrate the principles of image processing and pattern recognition. As they progress, they can learn how different visual inputs affect its behavior and decision-making, earning rewards along the way.",
+    "imageUrl": "/images/vision-for-newbies.svg",
+    "playExternalUrl": "https://vision-for-newbies.onrender.com/",
+    "platforms": ["Desktop", "Mobile"],
+    "tags": [],
+    "active": true
   }
-
 ]
