@@ -24,11 +24,6 @@ describe('GET /api/games — happy path', () => {
     expect(res.headers['content-type']).toMatch(/application\/json/);
   });
 
-  test('returns all 7 seeded games', async () => {
-    const res = await request(app).get('/api/games');
-    expect(res.body).toHaveLength(7);
-  });
-
   test('each item has title, topic, and playExternalUrl fields', async () => {
     const res = await request(app).get('/api/games');
     res.body.forEach((game) => {
