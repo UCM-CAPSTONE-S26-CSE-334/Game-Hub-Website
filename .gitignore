@@ -36,3 +36,5 @@ pids/
 # Benchmarking
 benchmarks/graphs/
 
+playwright-report/
+test-results/
