@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+test-results/
+playwright-report/
+e2e/
+__tests__/
+*.sqlite
+.git/
+.gitignore
+.env*
+original_files/
