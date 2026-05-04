@@ -91,6 +91,7 @@ Exit:
 | FE-03 | Frontend | Render topics grouped by topic with search | P1 | Planned | Unassigned | Unassigned | BE-01, DATA-01 | M2 | - | Topic sections render, search works, no layout breakage |
 | FE-04 | Frontend | Add unavailable-link fallback UX | P1 | Backlog | Unassigned | Unassigned | FE-02 | M3 | - | Broken/unavailable game links show clear user message |
 | FE-05 | Frontend | Consolidate duplicate page styles safely | P2 | Backlog | Unassigned | Unassigned | FE-01 | M3 | - | Shared styles centralized with no visible regressions |
+| FE-06 | Frontend | Game detail page multi-section renderer | P1 | Done | Unassigned | Unassigned | None | M3 | - | `##Title` markers in `detailedGameInfo` render as separate named sections matching the About this Game visual style |
 
 ### Backend and API
 | ID | Workstream | Task Summary | Priority | Status | Owner | Backup | Dependencies | Milestone | Issue/PR | DoD |
@@ -114,6 +115,7 @@ Exit:
 | GI-01 | Integration | Define canonical game metadata template | P1 | Planned | Unassigned | Unassigned | DATA-01 | M2 | - | Template covers title/slug/topic/image/url/platform/active |
 | GI-02 | Integration | Verify asset placement/naming conventions | P1 | Planned | Unassigned | Unassigned | GI-01 | M2 | - | All image paths resolve and naming rules are documented |
 | GI-03 | Integration | Add broken-link check to merge flow | P2 | Backlog | Unassigned | Unassigned | GI-01 | M3 | - | Invalid game URLs are detected before merge |
+| GI-04 | Integration | Populate How to Play and Creation Process sections | P1 | In Progress | Unassigned | Unassigned | FE-06 | M3 | - | All active games have real content in both sections; placeholder text removed |
 
 ### DevOps, CI/CD, Deployment
 | ID | Workstream | Task Summary | Priority | Status | Owner | Backup | Dependencies | Milestone | Issue/PR | DoD |
@@ -161,6 +163,7 @@ Exit:
 | 2026-03-10 | Keep MVP frontend static-page based | Lowest-risk migration with faster iteration | Frontend, Backend |
 | 2026-03-10 | Adopt SQLite for MVP persistence | Better runtime durability than JSON-only reads | Data/DB, Backend |
 | 2026-03-10 | Use Render for deployment | Aligns with current assumptions and ops simplicity | DevOps |
+| 2026-05-04 | Use `##Section Title` markers in `detailedGameInfo` for multi-section game pages | Keeps the data model flat (single text field in SQLite) while letting content authors add named sections without schema changes; renderer in `gamePage.js` builds matching DOM blocks dynamically | Frontend, Data/Content |
 
 ## Weekly Review Cadence
 When: Monday
@@ -219,11 +222,11 @@ Checklist:
 - [ ] Post-launch backlog reprioritized
 
 ## Current Snapshot
-Date: 2026-04-17
-Active Milestone: M1
-Overall Status: Planned
+Date: 2026-05-04
+Active Milestone: M3
+Overall Status: In Progress
 Near-Term Focus:
-- Align planning task statuses with implemented baseline through issue/PR linkage
+- Populate real How to Play and Creation Process content for all active games (GI-04)
 - Harden `/api/games` validation and API-specific error responses
 - Expand automated test coverage beyond current CI smoke checks
 
@@ -233,3 +236,5 @@ Implementation Baseline (does not change task statuses above):
 - SQLite schema/init + seed sync from `data/games.json` is active at startup and on seed change
 - Home and Topics pages render game content dynamically from `/api/games`
 - CI currently runs route/API smoke checks via GitHub Actions workflow
+- Game detail pages support multi-section content via `##Section Title` markers in `detailedGameInfo`; each section renders as a separate named block matching the About this Game style
+- Growth Function Fight Club, Calculus Combine, and Terminal Velocity have expanded About descriptions and placeholder How to Play / Creation Process sections
