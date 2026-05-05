@@ -6,7 +6,7 @@
     "description": "Build an ecosystem inside a simulation and observe cause and effect.",
     "detailedGameInfo": "In Ecosystem Simulation, you take on the role of a nature manager responsible for balancing a living environment. Add plants, herbivores, and predators to your ecosystem and watch how each organism affects the others. Overpopulate one species and watch another go extinct; remove a food source and observe a population crash. The game teaches systems thinking, cause-and-effect reasoning, and key concepts in ecology such as food webs, carrying capacity, and biodiversity. Designed for desktop play, it rewards careful observation and strategic decision-making.",
     "imageUrl": "/images/ecosystem.png",
-    "playExternalUrl": "https://s26-cse-334-6.onrender.com/",
+    "playExternalUrl": "https://s26-cse-334-10.onrender.com",
     "platforms": ["Desktop"],
     "tags": [],
     "active": true
