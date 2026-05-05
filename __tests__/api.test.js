@@ -248,7 +248,7 @@ describe('GET /api/game/:gameSlug — happy path', () => {
       'ecosystem-simulation',
       'growth-function-fight-club',
       'slope-car-game',
-      'calculus-combine-game',
+      'calculus-combine',
       'line-game',
       'terminal-velocity',
       'agrovoltaic-simulator',

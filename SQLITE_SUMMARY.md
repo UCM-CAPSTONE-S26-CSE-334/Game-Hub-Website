@@ -75,6 +75,7 @@ This implementation prioritizes low-friction progress:
 - To add or modify game data during testing, edit `data/games.json`.
 - Refreshing pages that call `/api/games` will trigger sync checks and update SQLite when the seed file has changed.
 - Database file location: `data/games.sqlite`.
+- The `detailedGameInfo` field is stored as plain TEXT in SQLite. The `##Section Title` multi-section format is a content convention parsed entirely on the frontend — no schema changes are needed to use it.
 - Core implementation files:
   - `db/index.js`
   - `db/schema.sql`
