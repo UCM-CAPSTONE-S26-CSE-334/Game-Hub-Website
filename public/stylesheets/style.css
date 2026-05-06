@@ -10,6 +10,7 @@ body {
     background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
     color: #fff;
     min-height: 100vh;
+    background-color: #0f3460;
 }
 
 /* ===== Header & Navigation ===== */
@@ -42,6 +43,25 @@ nav {
     width: auto;
     display: block;
 }
+
+.feedback-btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      border-radius: 6px;
+      color: #1a1a2e;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+    }
+
+    .feedback-btn:hover {
+      background: linear-gradient(135deg, #e67e22, #d35400);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+    }
 
 .logo {
     font-size: 1.8rem;
