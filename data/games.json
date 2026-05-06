@@ -53,7 +53,7 @@
     "topic": "Math",
     "description": "Place and Modify Graphed Math Equations to lead a ball to a designated target",
     "detailedGameInfo": "Line Game is a physics-meets-algebra puzzle where players draw and edit graphed equations to create ramps, barriers, and guides that steer a rolling ball toward a target. Each level presents a new spatial challenge that requires thinking about slope, intercepts, and the shape of linear and quadratic functions. Players can drag endpoints to adjust a line's slope and position in real time, immediately seeing how each change affects the ball's path. Later levels introduce multiple equations that must work together to route the ball through narrow gaps and around obstacles. Available on both desktop and mobile, Line Game is a hands-on way to build intuition for graphing and function transformations.",
-    "imageUrl": "/images/line-game.png",
+    "imageUrl": "/images/Line Ball Game.png",
     "playExternalUrl": "https://s26-cse-334-11.onrender.com/",
     "platforms": ["Desktop", "Mobile"],
     "tags": [],
