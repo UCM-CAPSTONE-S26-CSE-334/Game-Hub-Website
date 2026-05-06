@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <style>
+        /* Page-specific styles for 404.html */
+        nav {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .error-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 120px);
+            padding: 2rem;
+        }
+
+        .error-code {
+            font-size: 8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            animation: fadeInDown 0.8s ease-out;
+            line-height: 1;
+        }
+
+        .error-message {
+            font-size: 1.5rem;
+            color: #f39c12;
+            text-align: center;
+            margin-top: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .error-message p {
+            margin: 0.5rem 0;
+        }
+
+        .error-link {
+            color: #f39c12;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .error-link:hover {
+            color: #e67e22;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <a href="/" class="logo-wrapper">
+                <img src="/images/GameHubSiteLogo.svg" alt="STEM Game Hub Logo" class="logoicon">
+                <span class="logo">STEM Game Hub</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/topics">Topics</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="error-container">
+        <h1 class="error-code">404</h1>
+        <div class="error-message">
+            <p>Sorry, this page could not be found!</p>
+            <p><a href="/" class="error-link">Click here</a> to go back to the main page.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>STEM Game Hub</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -39,12 +39,24 @@ app.use(function(req, res, next) {
 
 // error handler
 app.use(function(err, req, res, next) {
+  var status = err.status || 500;
+
+  // serve custom 404 page
+  if (status === 404) {
+    return res.status(404).sendFile(path.join(__dirname, 'public', 'pages', '404.html'));
+  }
+
+  // serve custom 500 page
+  if (status === 500) {
+    return res.status(500).sendFile(path.join(__dirname, 'public', 'pages', '500.html'));
+  }
+
   // set locals, only providing error in development
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
   // render the error page
-  res.status(err.status || 500);
+  res.status(status);
   res.render('error');
 });
 
