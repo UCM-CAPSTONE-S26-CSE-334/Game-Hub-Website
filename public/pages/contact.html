@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - STEM Game Hub</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="/stylesheets/style.css">
     <style>
         /* Page-specific styles for contact.html */
@@ -330,7 +331,10 @@
     <!-- Header & Navigation -->
     <header>
         <nav>
-            <a href="/" class="logo">STEM Game Hub</a>
+            <a href="/" class="logo-wrapper">
+                <img src="/images/GameHubSiteLogo.svg" alt="STEM Game Hub Logo" class="logoicon">
+                <span class="logo">STEM Game Hub</span>
+            </a>
             <ul class="nav-links">
                 <li><a href="/topics">Topics</a></li>
                 <li><a href="/about">About</a></li>
@@ -354,20 +358,44 @@
         <div class="contact-info">
             <h2>Get in Touch</h2>
             <div class="info-item">
-                <h3>📧 Email</h3>
-                <p>support@STEMgamehub.com</p>
+                <h3>📧 Team Email</h3>
+                <a href="mailto:llstemstudio@gmail.com">llstemstudio@gmail.com</a>
+                <p><br>Feel free to reach out to us with any questions or game
+                     ideas related to the STEM Game Hub project.</p>
             </div>
             <div class="info-item">
-                <h3>📱 Phone</h3>
-                <p>+1-800-GAMES-00</p>
+                <h3>📧 Mentor Email</h3>
+                <a href="mailto:rakestraw1@llnl.gov">rakestraw1@llnl.gov</a>
+                <p><br>For inquiries related to Lawrence Livermore National Laboratory research 
+                    opportunities, please contact our mentor.</p>
+            </div>
+        </div>
+        <div class="contact-info">
+            <h2>Share Feedback</h2>
+            <div class="info-item">
+                <h3>💻 Website</h3>
+                <p>Please reach out to us via our email above for any inquiries or feedback 
+                    about the STEM Game Hub website.</p>
             </div>
             <div class="info-item">
-                <h3>⏰ Hours</h3>
-                <p>Monday - Friday: 00:00 AM - 0:00 PM PT<br>
-                Saturday - Sunday: 00:00 AM - 00:00 PM EPT</p>
+                <h3>🎮 Games</h3>
+                <p>If you have feedback for our existing games, or would just like to 
+                    share your learnings from playing with us, please review the following form.</p>
             </div>
+            <a style="display: flex;justify-content: center;" class="feedback-btn" id="feedback-btn" href="https://forms.gle/fvFxDaFLho1RWP516" target="_blank" rel="noopener noreferrer">
+            Submit Game Feedback
+            </a>
         </div>
     </div>
 
+    <footer>
+    <div class="footer-content">
+      <a href="/" class="logo-wrapper">
+        <img src="/images/GameHubSiteLogo.svg" alt="STEM Game Hub Logo" class="logoicon">
+        <span class="logo-footer">STEM Game Hub</span>
+      </a>
+      <p>Operated by LLSteM Studio. Developed in collaboration between UC Merced and Lawrence Livermore National Laboratory.</p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Game Details - STEM Game Hub</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="/stylesheets/style.css">
   <style>
     nav {
@@ -145,25 +146,6 @@
       text-align: center;
     }
 
-    .feedback-btn {
-      display: inline-block;
-      padding: 0.85rem 2rem;
-      background: linear-gradient(135deg, #f39c12, #e67e22);
-      border-radius: 6px;
-      color: #1a1a2e;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      transition: all 0.3s;
-      box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
-    }
-
-    .feedback-btn:hover {
-      background: linear-gradient(135deg, #e67e22, #d35400);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
-    }
-
     /* ── Error state ── */
     .error-state {
       max-width: 600px;
@@ -257,7 +239,10 @@
 
   <header>
     <nav>
-      <a href="/" class="logo">STEM Game Hub</a>
+      <a href="/" class="logo-wrapper">
+        <img src="/images/GameHubSiteLogo.svg" alt="STEM Game Hub Logo" class="logoicon">
+        <span class="logo">STEM Game Hub</span>
+      </a>
       <ul class="nav-links">
         <li><a href="/topics">Topics</a></li>
         <li><a href="/about">About</a></li>
@@ -312,7 +297,11 @@
 
   <footer>
     <div class="footer-content">
-      <p>STEM Game Hub</p>
+      <a href="/" class="logo-wrapper">
+        <img src="/images/GameHubSiteLogo.svg" alt="STEM Game Hub Logo" class="logoicon">
+        <span class="logo-footer">STEM Game Hub</span>
+      </a>
+      <p>Operated by LLSteM Studio. Developed in collaboration between UC Merced and Lawrence Livermore National Laboratory.</p>
     </div>
   </footer>
 
