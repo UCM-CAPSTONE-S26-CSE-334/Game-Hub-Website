@@ -72,14 +72,14 @@
     "active": true
   },
   {
-    "title": "Agrovoltaic Simulator",
-    "slug": "agrovoltaic-simulator",
-    "topic": "Natural Science",
-    "description": "Build an ecosystem inside a simulation and observe cause and effect.",
-    "detailedGameInfo": "Agrovoltaic Simulator is an interactive game where players design and manage a sustainable agricultural system that integrates solar energy production. Players must balance crop yields, energy generation, and environmental impact to create a thriving ecosystem. The game provides real-time feedback on the consequences of different management strategies, helping players understand the complex relationships between agriculture and renewable energy.",
-    "imageUrl": "/images/agrovoltaic-simulator.png",
-    "playExternalUrl": "https://agrovoltaic-farm-simulator.onrender.com/",
-    "platforms": ["Desktop", "Mobile"],
+    "title": "Agrivoltaic Farm Simulator",
+    "slug": "agrivoltaic-farm-simulator",
+    "topic": "Natural Science, Engineering",
+    "description": "Build an efficient farm by balancing crop growth, solar energy production, and environmental tradeoffs in an interactive simulation.",
+    "detailedGameInfo": "Agrivoltaic Farm Simulator is an interactive STEM game where players design and manage a farm that combines crop production with solar energy. Players place different crops and solar panels, adjust panel tilt, and monitor crop health, energy generation, temperature, and Land Equivalent Ratio (LER). Through real-time feedback, the game helps players understand how shade, climate, and solar placement create tradeoffs between agriculture and renewable energy. Players can also interact with Farmer AI, an in-game assistant that helps answer any game related questions including optimization tips and how to improve farm efficiency.",
+    "imageUrl": "/images/AgrivoltaicFarmSimulator.png",
+    "playExternalUrl": "https://agrivoltaic-farm-simulator.onrender.com",
+    "platforms": ["Desktop"],
     "tags": [],
     "active": true
   },
