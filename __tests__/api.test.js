@@ -249,7 +249,7 @@ describe('GET /api/game/:gameSlug — happy path', () => {
       'growth-function-fight-club',
       'slope-car-game',
       'calculus-combine',
-      'line-game',
+      'polynomial-physics',
       'terminal-velocity',
       'agrovoltaic-simulator',
     ];
