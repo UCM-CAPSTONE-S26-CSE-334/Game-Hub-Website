@@ -40,15 +40,53 @@
       platformsEl.appendChild(badge);
     });
 
-    // Render detailed info — split on \n\n so multi-paragraph content works automatically.
+    // Render detailed info. Content before the first ## goes into the existing detail-section.
+    // Each ##Title marker creates a new section block identical in structure to detail-section.
+    var detailSection = document.getElementById('detail-section');
     var detailEl = document.getElementById('detail-content');
     var raw = (game.detailedGameInfo || '').trim();
-    var paragraphs = raw.split('\n\n').map(function (p) { return p.trim(); }).filter(Boolean);
-    if (paragraphs.length > 0) {
-      detailEl.innerHTML = paragraphs.map(function (p) {
+    var blocks = raw.split('\n\n').map(function (p) { return p.trim(); }).filter(Boolean);
+
+    if (blocks.length > 0) {
+      var sections = [];
+      var current = { title: null, paragraphs: [] };
+      blocks.forEach(function (block) {
+        if (block.indexOf('##') === 0) {
+          sections.push(current);
+          current = { title: block.slice(2).trim(), paragraphs: [] };
+        } else {
+          current.paragraphs.push(block);
+        }
+      });
+      sections.push(current);
+
+      // First section (no ## title) fills the existing detail-content card.
+      var first = sections.shift();
+      detailEl.innerHTML = first.paragraphs.map(function (p) {
         return '<p>' + escapeHtml(p) + '</p>';
       }).join('');
-      document.getElementById('detail-section').style.display = '';
+      detailSection.style.display = '';
+
+      // Each remaining section gets its own block inserted in order after detail-section.
+      var insertAfter = detailSection;
+      sections.forEach(function (sec) {
+        if (!sec.title && sec.paragraphs.length === 0) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'detail-section';
+        wrap.style.display = '';
+        var heading = document.createElement('h2');
+        heading.className = 'section-title';
+        heading.textContent = sec.title || '';
+        var card = document.createElement('div');
+        card.className = 'detail-content';
+        card.innerHTML = sec.paragraphs.map(function (p) {
+          return '<p>' + escapeHtml(p) + '</p>';
+        }).join('');
+        wrap.appendChild(heading);
+        wrap.appendChild(card);
+        insertAfter.parentNode.insertBefore(wrap, insertAfter.nextSibling);
+        insertAfter = wrap;
+      });
     }
 
     document.getElementById('game-hero').style.display = '';

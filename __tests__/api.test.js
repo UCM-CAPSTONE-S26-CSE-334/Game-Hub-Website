@@ -5,7 +5,7 @@ const app = require('../app');
 const db = require('../db');
 
 // app.js calls db.initializeDatabase() at import time — the :memory: DB is
-// seeded from the real data/games.json (5 games: 4 Math, 1 Natural Science).
+// seeded from the real data/games.json.
 
 afterAll(() => db.closeDatabase());
 
@@ -93,9 +93,9 @@ describe('GET /api/games?topic=Natural+Science', () => {
     res.body.forEach((game) => expect(game.topic).toBe('Natural Science'));
   });
 
-  test('returns 2 Natural Science games from seed data', async () => {
+  test('returns 1 Natural Science game from seed data', async () => {
     const res = await request(app).get('/api/games?topic=Natural+Science');
-    expect(res.body).toHaveLength(2);
+    expect(res.body).toHaveLength(1);
   });
 });
 
@@ -248,10 +248,10 @@ describe('GET /api/game/:gameSlug — happy path', () => {
       'ecosystem-simulation',
       'growth-function-fight-club',
       'slope-car-game',
-      'calculus-combine-game',
-      'line-game',
+      'calculus-combine',
+      'polynomial-physics',
       'terminal-velocity',
-      'agrovoltaic-simulator',
+      'agrivoltaic-farm-simulator',
     ];
     for (const slug of slugs) {
       const res = await request(app).get(`/api/game/${slug}`);

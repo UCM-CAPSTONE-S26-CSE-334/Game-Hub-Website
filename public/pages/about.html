@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - STEM Game Hub</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="/stylesheets/style.css">
     <style>
         /* Page-specific styles for about.html */
@@ -254,7 +255,10 @@
     <!-- Header & Navigation -->
     <header>
         <nav>
-            <a href="/" class="logo">STEM Game Hub</a>
+            <a href="/" class="logo-wrapper">
+                <img src="/images/GameHubSiteLogo.svg" alt="STEM Game Hub Logo" class="logoicon">
+                <span class="logo">STEM Game Hub</span>
+            </a>
             <ul class="nav-links">
                 <li><a href="/topics">Topics</a></li>
                 <li><a href="/about">About</a></li>
@@ -276,38 +280,50 @@
     <!-- About Content -->
     <div class="about-container">
         <div class="about-section">
-            <h2>Welcome to the AI Games Project!</h2>
-            <p>Welcome to the digital home of our AI Games Project, a collaborative initiative between UC Merced and Lawrence Livermore National Laboratory (LLNL). This platform serves as a showcase for innovative, browser-based games designed to bridge the gap between complex STEM concepts and interactive play.</p>
-            <p>Our project partner, Lawrence Livermore National Laboratory, is a premier research institution that pushes the boundaries of science and technology to ensure national security. By leveraging their expertise in computational science and our passion for game development, we have created a suite of tools that make high-level STEM topics accessible, engaging, and fun for the next generation of scientists and engineers.</p>
+            <h2>Where These Games Come From</h2>
+            <p>This platform is the result of a collaboration between UC Merced and Lawrence Livermore 
+                National Laboratory (LLNL), a federal research institution known for pushing the boundaries 
+                of science and technology. The games here were designed and built by us, a team of students at 
+                UC Merced, with guidance from LLNL, as part of a real research effort exploring how AI tools 
+                can support STEM learning, without just handing students the answers.</p>
+            <p>The short version: we wanted to see how  games could make STEM concepts click and 
+                how AI could help us build them, leading to the development of project.</p>
         </div>
 
         <div class="about-section">
-            <h2>Our Goal </h2>
-            <p>The primary mission of this site is to explore the intersection of Artificial Intelligence and STEM Education. We believe that traditional learning can be transformed through "Agentic AI"—using Large Language Models (LLMs) and advanced algorithms to create dynamic, responsive game environments.</p>
-            <p>By integrating AI into educational games, we aim to:</p>
-            <ul>
-                <li><strong>Demystify Complex Systems:</strong> Turn abstract theories in physics, chemistry, and computing into tangible, interactive challenges.</li>
-                <li><strong>Foster Critical Thinking:</strong> Encourage players to solve problems alongside AI "agents," mirroring real-world scientific research.</li>
-                <li><strong>Lower Barriers to Entry:</strong> Provide high-quality, free educational resources that require nothing more than a web browser.</li>
-            </ul>
+            <h2>Why Games?</h2>
+            <p>Textbooks explain concepts. Games make you wrestle with them. There's a difference 
+                between reading about how something works and actually interacting with it, and that 
+                experience is exactly what these games aim to provide.</p>
+            <p>Each game targets a specific STEM topic and is built to push you toward figuring things 
+                out or testing your knowledge in a fun way, as opposed to just absorbing information. 
+                Some of them involve AI directly to guide you during gameplay, others use it more 
+                quietly under the hood. Regardless, the goal is the same: learn by doing, not just 
+                studying.</p>
         </div>
 
         <div class="about-section">
-            <h2>Our Values</h2>
-            <p>We designed these games with the modern classroom in mind, specifically targeting high school STEM curricula. Whether you are teaching Computer Science, Physics, or general Engineering, our games provide a hands-on supplement to your lesson plans.</p>
-            <p>How you can use this site in your classroom:</p>
-            <ul>
-                <li><strong>Interactive Demonstrations:</strong> Use our games to visualize difficult concepts during lectures.</li>
-                <li><strong>Problem-Solving Labs:</strong> Assign specific levels as "digital lab reports" where students must optimize systems or interact with AI agents to reach a goal.</li>
-                <li><strong>Guided Discovery:</strong> Encourage students to explore the underlying logic of the AI, sparking discussions about the ethics and applications of machine learning in the real world.</li>
-            </ul>
-            <p>Our tools are built to be intuitive for students and low-maintenance for teachers—no complex installations or high-end hardware required.</p>
-        </div>
-
-        <div class="about-section">
-            <h2>Your Role</h2>
-            <p>Enjoy your time playing the games the team has put together and make learning fun!</p>
+            <h2>Your Turn</h2>
+            <p>Playing the games is just one way to engage with this project. Every game on this 
+                platform has its own about page, where the developers walk through how they built 
+                it: the tools they used, the development process, and the problems and learnings along 
+                way. If you're curious about how any of these games came together, that's the place to 
+                look.</p>
+            <p>And if that gives you your own ideas, perhaps a STEM concept you think would work well
+                as an interactive experience (not limited to just games), that's precisely what we hope
+                to encourage with this project. You don't have to be an expert. These games 
+                were built by students, using AI as a collaborator, figuring it out as they went.</p>
         </div>
     </div>
+
+    <footer>
+    <div class="footer-content">
+      <a href="/" class="logo-wrapper">
+        <img src="/images/GameHubSiteLogo.svg" alt="STEM Game Hub Logo" class="logoicon">
+        <span class="logo-footer">STEM Game Hub</span>
+      </a>
+      <p>Operated by LLSteM Studio. Developed in collaboration between UC Merced and Lawrence Livermore National Laboratory.</p>
+    </div>
+  </footer>
 </body>
 </html>

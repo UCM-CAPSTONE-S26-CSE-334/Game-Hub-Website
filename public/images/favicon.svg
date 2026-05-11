@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-9.671 -15.023 148.984 148.055">
+  <ellipse style="stroke: rgb(0, 0, 0); stroke-width: 0px; fill: rgba(15, 52, 96, 0.95);" cx="64.713" cy="59.051" rx="73.558" ry="73.558"/>
+  <ellipse cx="100" cy="100" rx="60" ry="25" fill="none" stroke="#d89140" stroke-width="4" transform="matrix(0.866025, 0.5, -0.5, 0.866025, 28.417474, -77.343696)" style="stroke-width: 4;"/>
+  <ellipse cx="100" cy="100" rx="60" ry="25" fill="none" stroke="#d89140" stroke-width="4" transform="matrix(-0.866025, 0.5, -0.5, -0.866025, 201.622565, 95.861468)" style="stroke-width: 4;"/>
+  <ellipse cx="100" cy="100" rx="60" ry="25" fill="none" transform="matrix(0, 1, -1, 0, 165.019989, -40.741081)" style="stroke: rgb(216, 145, 64); stroke-width: 4;"/>
+  <path d="M 47.02 41.259 C 32.578 55.115 38.551 79.41 57.772 84.99 C 76.994 90.569 95.047 73.249 90.269 53.813 C 89.092 49.025 86.578 44.671 83.02 41.259" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" style="stroke-width: 8;"/>
+  <line x1="65.02" y1="24.259" x2="65.02" y2="59.259" stroke="#ffffff" stroke-width="8" stroke-linecap="round" style="stroke-width: 8;"/>
+  <circle cx="13.341" cy="28.596" r="8" fill="#dd6140" style="stroke-width: 1;"/>
+  <circle cx="117.298" cy="28.735" r="8" fill="#dd6140" style="stroke-width: 1;"/>
+  <circle cx="65.02" cy="118.643" r="8" style="fill: rgb(221, 97, 64); stroke-width: 1;"/>
+</svg>
