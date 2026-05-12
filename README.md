@@ -115,12 +115,14 @@ Watch mode for active development:
 npm run test:watch
 ```
 
-Tests use an in-memory SQLite database — `data/games.sqlite` is never touched. Coverage is reported automatically at the end of each run.
+Jest only discovers tests in `__tests__/`, while Playwright only discovers tests in `e2e/`. Tests use an in-memory SQLite database — `data/games.sqlite` is never touched. Coverage is reported automatically at the end of each run.
 
-Run the end-to-end test suite (requires a running or auto-started server):
+Run the end-to-end test suite:
 ```bash
 npm run test:e2e
 ```
+
+That script runs `npx playwright test` under the hood. You can also call `npx playwright test` directly if you prefer.
 
 On first use, install the Playwright browser:
 ```bash

@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Navigation', () => {
   test('logo link returns to home', async ({ page }) => {
     await page.goto('/about');
-    await page.locator('a.logo').click();
+    await page.locator('header').locator('a').locator('span.logo').click();
     await expect(page).toHaveURL('/');
   });
 

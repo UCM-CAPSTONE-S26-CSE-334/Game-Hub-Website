@@ -89,10 +89,10 @@ test.describe('Game detail page — all active games reachable', () => {
   const activeSlugs = [
     'ecosystem-simulation',
     'growth-function-fight-club',
-    'calculus-combine-game',
-    'line-game',
+    'calculus-combine',
+    'polynomial-physics',
     'terminal-velocity',
-    'agrovoltaic-simulator',
+    'agrivoltaic-farm-simulator',
     'vision-for-newbies',
   ];
 

@@ -5,7 +5,7 @@ module.exports = defineConfig({
   outputDir: 'test-results',
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:7843',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -17,7 +17,7 @@ module.exports = defineConfig({
   ],
   webServer: {
     command: 'npm start',
-    url: 'http://localhost:3000',
+    url: 'http://localhost:7843',
     reuseExistingServer: !process.env.CI,
     timeout: 15000,
   },
