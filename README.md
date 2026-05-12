@@ -63,7 +63,7 @@ To see how effective game based learning is for STEM by creating a learning plat
 - APIs: Express `GET /api/games` (game catalog) and `GET /api/game/:slug` (single game with detailed info) 
 - Back-End: Node.js + Express for routing and API delivery 
 - Database: SQLite (`data/games.sqlite`) with JSON seed sync from `data/games.json`
-- Testing: Jest (unit + coverage) + Supertest (HTTP assertions), in-memory SQLite isolation 
+- Testing: Jest (unit + coverage) + Supertest (HTTP assertions), in-memory SQLite isolation; Playwright (E2E, Chromium) 
 
 **Games** 
 - HTML/CSS (Simple Games) Optional individual JavaScript scripts 
@@ -73,9 +73,7 @@ To see how effective game based learning is for STEM by creating a learning plat
 
 ## Quickstart
 
-Run the STEM Game Hub locally and verify core routes/API behavior.
-
-### Instructions
+### Option A — Local (Node.js)
 
 1. Clone the repository and install dependencies with `npm ci`.
 2. Start the app with `npm start`.
@@ -91,6 +89,20 @@ Run the STEM Game Hub locally and verify core routes/API behavior.
 5. To update game catalog data during development, edit `data/games.json` and reload a page that fetches `/api/games`. The `detailedGameInfo` field on each entry is served exclusively by `/api/game/:slug`.
 6. Follow issue-first workflow and semantic commits before opening a PR.
 
+### Option B — Docker Compose (single command)
+
+Requires [Docker](https://docs.docker.com/get-docker/) with the Compose plugin.
+
+```bash
+docker compose up --build
+```
+
+The app is available at `http://localhost:3000`. The `data/` directory is volume-mounted, so edits to `data/games.json` on the host take effect after a container restart — no image rebuild required.
+
+```bash
+docker compose down   # stop and remove containers
+```
+
 ### Running Tests
 
 Run the full unit test suite with coverage:
@@ -103,7 +115,21 @@ Watch mode for active development:
 npm run test:watch
 ```
 
-Tests use an in-memory SQLite database — `data/games.sqlite` is never touched. Coverage is reported automatically at the end of each run.
+Jest only discovers tests in `__tests__/`, while Playwright only discovers tests in `e2e/`. Tests use an in-memory SQLite database — `data/games.sqlite` is never touched. Coverage is reported automatically at the end of each run.
+
+Run the end-to-end test suite:
+```bash
+npm run test:e2e
+```
+
+That script runs `npx playwright test` under the hood. You can also call `npx playwright test` directly if you prefer.
+
+On first use, install the Playwright browser:
+```bash
+npx playwright install chromium
+```
+
+The Playwright config auto-starts the Express server before tests and shuts it down after. An HTML report is written to `playwright-report/` on each run. Use `npx playwright show-report` to open it.
 
 ## Structure
 
@@ -118,6 +144,9 @@ Current project layout and passing baseline:
 - `__tests__/api.test.js`: HTTP-level tests for `GET /api/games` and `GET /api/game/:slug` — happy path, topic filter, 404 handling, shape integrity, and SQL injection safety.
 - `__tests__/routes.test.js`: Smoke tests for all page routes (including `/gamePage`) and 404 handling.
 - `jest.setup.js`: Sets `DB_PATH=':memory:'` so tests never touch the production SQLite file.
+- `playwright.config.js`: Playwright config — Chromium only, auto-starts the Express server, HTML report on failure.
+- `e2e/home.spec.js`, `e2e/topics.spec.js`, `e2e/gamePage.spec.js`, `e2e/navigation.spec.js`: End-to-end tests covering game card rendering, search filtering, topic grouping, game detail page (valid/invalid/missing slug), and nav links.
+- `Dockerfile`, `docker-compose.yml`, `.dockerignore`: Single-command Docker environment (`docker compose up --build`).
 
 Current passing baseline:
 - App boots without startup errors.
@@ -126,6 +155,7 @@ Current passing baseline:
 - `GET /api/game/:slug` returns full game JSON including `detailedGameInfo`; unknown slugs return 404.
 - CI smoke workflow passes route and API curl checks, including the single-game endpoint and 404 assertion.
 - Unit tests pass across 3 suites with coverage (`npm test`).
+- 46 Playwright E2E tests pass across 4 spec files (`npm run test:e2e`).
 
 ## Coding & Collaboration Conventions
 

@@ -6,7 +6,7 @@
     "start": "node ./bin/www",
     "test": "jest --coverage",
     "test:watch": "jest --watch",
-    "test:e2e": "playwright test"
+    "test:e2e": "npx playwright test"
   },
   "dependencies": {
     "cookie-parser": "~1.4.6",
@@ -24,6 +24,13 @@
   },
   "jest": {
     "testEnvironment": "node",
+    "testMatch": [
+      "**/__tests__/**/*.test.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/e2e/"
+    ],
     "setupFiles": [
       "./jest.setup.js"
     ],

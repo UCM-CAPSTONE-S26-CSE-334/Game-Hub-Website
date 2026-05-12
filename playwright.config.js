@@ -1,0 +1,24 @@
+const { defineConfig, devices } = require('@playwright/test');
+
+module.exports = defineConfig({
+  testDir: './e2e',
+  outputDir: 'test-results',
+  reporter: 'html',
+  use: {
+    baseURL: 'http://localhost:7843',
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+  },
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+  ],
+  webServer: {
+    command: 'npm start',
+    url: 'http://localhost:7843',
+    reuseExistingServer: !process.env.CI,
+    timeout: 15000,
+  },
+});
